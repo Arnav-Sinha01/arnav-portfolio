@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arnav Sinha | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    /* ─── CSS VARIABLES ─────────────────────────────────────────────── */
+    :root {
+      --bg:         #0f172a;
+      --bg2:        #0a1120;
+      --card:       #1e293b;
+      --card2:      #162032;
+      --text:       #f1f5f9;
+      --muted:      #94a3b8;
+      --accent:     #3b82f6;
+      --accent2:    #60a5fa;
+      --accent3:    #1d4ed8;
+      --glow:       rgba(59,130,246,.35);
+      --border:     rgba(59,130,246,.25);
+      --speed:      .35s;
+      --nav-h:      64px;
+    }
+
+    /* ─── RESET / BASE ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--accent3); border-radius: 3px; }
+
+    /* ─── NOISE OVERLAY ─────────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: .5;
+    }
+
+    /* ─── STICKY NAV ────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      background: rgba(10,17,32,.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--speed);
+    }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.6); }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--text);
+      letter-spacing: -.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: .88rem; font-weight: 500;
+      color: var(--muted);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: color var(--speed);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform var(--speed);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-actions { display: flex; gap: .75rem; align-items: center; }
+    .pill-btn {
+      background: var(--accent);
+      color: #fff; border: none; border-radius: 999px;
+      padding: .45rem 1.1rem; font-size: .82rem; font-weight: 600;
+      cursor: pointer; transition: background var(--speed), transform var(--speed);
+    }
+    .pill-btn:hover { background: var(--accent2); transform: scale(1.04); }
+    .pill-btn.outline {
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: var(--accent2);
+    }
+    .pill-btn.outline:hover { background: rgba(59,130,246,.12); }
+
+    /* mobile nav toggle */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--speed); }
+
+    /* ─── HERO ──────────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: calc(var(--nav-h) + 3rem) 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, #1e3a6e 0%, var(--bg) 70%);
+    }
+    /* animated grid */
+    #hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 30%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1000px; width: 100%;
+      position: relative; z-index: 1;
+    }
+    .hero-text { }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(59,130,246,.12);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: .35rem 1rem; font-size: .82rem;
+      color: var(--accent2); font-weight: 500;
+      margin-bottom: 1.5rem;
+      animation: fadeDown .6s ease both;
+    }
+    .hero-badge::before { content: '●'; font-size: .5rem; color: #4ade80; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+      color: var(--text);
+      animation: fadeDown .6s .1s ease both;
+    }
+    .hero-name span { color: var(--accent); }
+    .hero-role {
+      font-size: 1.05rem; color: var(--muted);
+      margin: 1rem 0 2rem;
+      animation: fadeDown .6s .2s ease both;
+    }
+    .typewriter {
+      border-right: 2px solid var(--accent);
+      white-space: nowrap; overflow: hidden;
+      animation: typing 2.8s steps(40) .5s both, blink .75s step-end infinite;
+      display: inline-block;
+    }
+    @keyframes typing { from{width:0} to{width:100%} }
+    @keyframes blink { 50%{border-color:transparent} }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeDown .6s .3s ease both;
+    }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .7rem 1.6rem; border-radius: 8px;
+      font-weight: 600; font-size: .95rem;
+      transition: all var(--speed);
+    }
+    .cta-btn.primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 4px 20px rgba(59,130,246,.4);
+    }
+    .cta-btn.primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(59,130,246,.5); }
+    .cta-btn.ghost {
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      background: rgba(30,41,59,.6);
+    }
+    .cta-btn.ghost:hover { border-color: var(--accent); color: var(--accent2); transform: translateY(-2px); }
+
+    /* hero avatar */
+    .hero-avatar-wrap {
+      position: relative;
+      animation: fadeDown .6s .15s ease both;
+    }
+    .hero-avatar {
+      width: 200px; height: 200px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent3), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 4.5rem; font-weight: 800; color: #fff;
+      border: 4px solid rgba(59,130,246,.5);
+      box-shadow: 0 0 50px rgba(59,130,246,.3);
+      transition: transform var(--speed);
+      flex-shrink: 0;
+      /*  Replace below with: <img src="your-photo.jpg" ...> once you add your photo  */
+    }
+    .hero-avatar:hover { transform: scale(1.04) rotate(2deg); }
+    .hero-avatar-wrap::before {
+      content: '';
+      position: absolute; inset: -12px;
+      border-radius: 50%;
+      border: 1px dashed rgba(59,130,246,.3);
+      animation: spin 18s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* social row */
+    .social-row {
+      display: flex; gap: 1.2rem; margin-top: 2rem;
+      animation: fadeDown .6s .4s ease both;
+    }
+    .social-row a {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); font-size: 1.1rem;
+      transition: all var(--speed);
+    }
+    .social-row a:hover { background: var(--accent); color: #fff; border-color: var(--accent); transform: translateY(-3px); }
+
+    /* ─── STATS STRIP ───────────────────────────────────────────────── */
+    .stats-strip {
+      background: var(--card2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem;
+    }
+    .stats-inner {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1rem; text-align: center;
+    }
+    .stat-item { }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem; font-weight: 800; color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label { font-size: .82rem; color: var(--muted); margin-top: .3rem; font-weight: 500; }
+
+    /* ─── SECTION BASE ──────────────────────────────────────────────── */
+    .section {
+      max-width: 1000px; margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .section-label {
+      font-size: .78rem; font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--accent);
+      display: flex; align-items: center; gap: .6rem;
+      margin-bottom: .75rem;
+    }
+    .section-label::before { content: ''; display: block; width: 24px; height: 2px; background: var(--accent); }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 800; color: var(--text);
+      letter-spacing: -.02em;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── SLIDE-IN ANIMATION ────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:none; } }
+
+    /* ─── ABOUT ─────────────────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: start;
+    }
+    .about-text p { color: var(--muted); line-height: 1.85; margin-bottom: 1rem; }
+    .about-text p strong { color: var(--text); }
+    .about-highlights { display: flex; flex-direction: column; gap: 1rem; }
+    .highlight-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: all var(--speed);
+    }
+    .highlight-card:hover { border-color: var(--accent); transform: translateX(4px); box-shadow: 0 4px 20px rgba(59,130,246,.15); }
+    .highlight-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(59,130,246,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .highlight-card h4 { font-size: .95rem; font-weight: 600; margin-bottom: .2rem; }
+    .highlight-card p { font-size: .82rem; color: var(--muted); }
+
+    /* ─── TIMELINE (Experience / Education) ──────────────────────────── */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+      width: 2px; background: linear-gradient(var(--accent), transparent);
+    }
+    .tl-item { position: relative; margin-bottom: 2.5rem; }
+    .tl-item::before {
+      content: ''; position: absolute; left: -2.4rem; top: 8px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 10px var(--glow);
+    }
+    .tl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem 2rem;
+      transition: all var(--speed);
+    }
+    .tl-card:hover { border-color: var(--accent); box-shadow: 0 6px 30px rgba(59,130,246,.12); transform: translateY(-2px); }
+    .tl-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+    .tl-title { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; }
+    .tl-org { font-size: .85rem; color: var(--accent2); font-weight: 500; margin-top: .15rem; }
+    .tl-date {
+      font-size: .78rem; font-weight: 600; letter-spacing: .04em;
+      color: var(--muted);
+      background: rgba(59,130,246,.1);
+      border: 1px solid var(--border);
+      padding: .3rem .75rem; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tl-bullets { margin-top: .75rem; display: flex; flex-direction: column; gap: .5rem; }
+    .tl-bullets li {
+      color: var(--muted); font-size: .9rem; line-height: 1.7;
+      padding-left: 1.2rem; position: relative;
+    }
+    .tl-bullets li::before {
+      content: '▸'; position: absolute; left: 0;
+      color: var(--accent); font-size: .8rem;
+    }
+    .metric-badge {
+      display: inline-block;
+      background: rgba(74,222,128,.12); border: 1px solid rgba(74,222,128,.3);
+      color: #4ade80; font-size: .78rem; font-weight: 600;
+      border-radius: 999px; padding: .15rem .7rem;
+      margin-left: .5rem;
+    }
+
+    /* ─── PROJECTS ──────────────────────────────────────────────────── */
+    .projects-grid { display: flex; flex-direction: column; gap: 2rem; }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      transition: all var(--speed);
+    }
+    .project-card:hover { border-color: var(--accent); box-shadow: 0 8px 40px rgba(59,130,246,.15); transform: translateY(-3px); }
+    .project-visual {
+      min-height: 220px;
+      background: linear-gradient(135deg, var(--accent3) 0%, #0f172a 100%);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+      padding: 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    .project-visual::after {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0, rgba(255,255,255,.03) 1px, transparent 0, transparent 50%);
+      background-size: 12px 12px;
+    }
+    .project-icon-big { font-size: 3rem; z-index: 1; }
+    .project-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: rgba(255,255,255,.5); z-index: 1;
+    }
+    .project-body { padding: 2rem; }
+    .project-body h3 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: .25rem; }
+    .project-period { font-size: .8rem; color: var(--muted); margin-bottom: .9rem; }
+    .project-body p { color: var(--muted); font-size: .9rem; line-height: 1.7; margin-bottom: 1.2rem; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+    .tech-tag {
+      background: rgba(59,130,246,.1); border: 1px solid rgba(59,130,246,.2);
+      color: var(--accent2); font-size: .77rem; font-weight: 500;
+      border-radius: 6px; padding: .3rem .7rem;
+    }
+    .project-links { display: flex; gap: .75rem; }
+    .proj-btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--accent); color: #fff;
+      font-size: .82rem; font-weight: 600;
+      padding: .5rem 1.1rem; border-radius: 7px;
+      transition: all var(--speed);
+    }
+    .proj-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+    .proj-btn.ghost-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+    }
+    .proj-btn.ghost-btn:hover { border-color: var(--accent); color: var(--accent2); }
+
+    /* ─── SKILLS ────────────────────────────────────────────────────── */
+    .skills-wrapper {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .skill-group-title {
+      font-family: 'Syne', sans-serif;
+      font-size: .9rem; font-weight: 700; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1.2rem;
+      padding-bottom: .6rem; border-bottom: 1px solid var(--border);
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .skill-tag {
+      background: rgba(30,41,59,.8);
+      border: 1px solid var(--border);
+      color: var(--text); font-size: .85rem; font-weight: 500;
+      border-radius: 8px; padding: .45rem .9rem;
+      display: flex; align-items: center; gap: .5rem;
+      transition: all var(--speed); cursor: default;
+    }
+    .skill-tag:hover { border-color: var(--accent); background: rgba(59,130,246,.1); color: var(--accent2); transform: translateY(-2px); }
+    .skill-tag .s-icon { font-size: 1rem; }
+
+    /* coding platforms */
+    .coding-strip {
+      margin-top: 2rem;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .coding-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      display: flex; align-items: center; gap: 1.2rem;
+      transition: all var(--speed);
+    }
+    .coding-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(59,130,246,.12); }
+    .coding-logo {
+      width: 46px; height: 46px; border-radius: 10px;
+      background: rgba(59,130,246,.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .coding-info h4 { font-size: .95rem; font-weight: 700; }
+    .coding-info p { font-size: .82rem; color: var(--muted); margin-top: .15rem; }
+
+    /* ─── ACHIEVEMENTS ──────────────────────────────────────────────── */
+    .achievements-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .ach-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem;
+      transition: all var(--speed);
+      position: relative; overflow: hidden;
+    }
+    .ach-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent3), var(--accent2));
+    }
+    .ach-card:hover { border-color: var(--accent); box-shadow: 0 8px 30px rgba(59,130,246,.12); transform: translateY(-3px); }
+    .ach-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+    .ach-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: .5rem; }
+    .ach-card p { font-size: .87rem; color: var(--muted); line-height: 1.65; }
+    .star-row { display: flex; gap: .5rem; margin-top: .8rem; }
+    .star-pill {
+      background: rgba(250,204,21,.12); border: 1px solid rgba(250,204,21,.3);
+      color: #fcd34d; font-size: .78rem; font-weight: 600;
+      border-radius: 999px; padding: .2rem .75rem;
+    }
+
+    /* ─── CERTIFICATES ──────────────────────────────────────────────── */
+    .certs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      transition: all var(--speed);
+    }
+    .cert-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(59,130,246,.15); }
+    .cert-thumb {
+      height: 140px;
+      background: linear-gradient(135deg, #1e3a6e, #0f172a);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .cert-thumb::after {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg, rgba(59,130,246,.03) 0, rgba(59,130,246,.03) 1px,
+        transparent 0, transparent 50%
+      );
+      background-size: 10px 10px;
+    }
+    /* NOTE: Replace cert-thumb divs with <img src="your-cert.jpg"> once you add cert images */
+    .cert-body { padding: 1.25rem 1.5rem; }
+    .cert-body h4 { font-size: .95rem; font-weight: 700; margin-bottom: .25rem; }
+    .cert-issuer { font-size: .8rem; color: var(--muted); margin-bottom: .8rem; }
+    .cert-date { font-size: .75rem; color: var(--accent); font-weight: 600; }
+
+    /* ─── COMMUNITY ─────────────────────────────────────────────────── */
+    .community-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      display: flex; align-items: center; gap: 2rem;
+      transition: all var(--speed);
+    }
+    .community-card:hover { border-color: var(--accent); box-shadow: 0 8px 30px rgba(59,130,246,.12); }
+    .community-icon {
+      width: 64px; height: 64px; border-radius: 16px;
+      background: rgba(59,130,246,.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; flex-shrink: 0;
+    }
+    .community-card h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; }
+    .community-card p { color: var(--muted); font-size: .9rem; line-height: 1.7; }
+    .contrib-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+    .contrib-tag {
+      background: rgba(74,222,128,.08); border: 1px solid rgba(74,222,128,.25);
+      color: #86efac; font-size: .78rem; font-weight: 500;
+      border-radius: 6px; padding: .25rem .7rem;
+    }
+
+    /* ─── CONTACT ───────────────────────────────────────────────────── */
+    .contact-wrapper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3.5rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .contact-wrapper::before {
+      content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,.15), transparent 70%);
+      pointer-events: none;
+    }
+    .contact-wrapper h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.9rem; font-weight: 800; margin-bottom: .75rem;
+    }
+    .contact-wrapper p { color: var(--muted); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.8; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: var(--card2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: .7rem 1.4rem;
+      font-weight: 500; font-size: .92rem;
+      transition: all var(--speed);
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent2); background: rgba(59,130,246,.08); transform: translateY(-2px); }
+    .contact-link .ci { font-size: 1.1rem; }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted); font-size: .82rem;
+    }
+    footer span { color: var(--accent); }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-avatar-wrap { display: none; }
+      .social-row { justify-content: center; }
+      .hero-cta { justify-content: center; }
+      .about-grid { grid-template-columns: 1fr; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-visual { min-height: 140px; }
+      .skills-wrapper { grid-template-columns: 1fr 1fr; }
+      .coding-strip { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .achievements-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .skills-wrapper { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); }
+      .contact-wrapper { padding: 2rem 1.5rem; }
+      .community-card { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ──────────────── NAV ──────────────── -->
+<nav id="mainNav">
+  <div class="nav-logo">Arnav<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about" class="translatable" data-en="About" data-jp="自己紹介">About</a>
+    <a href="#experience" class="translatable" data-en="Experience" data-jp="経験">Experience</a>
+    <a href="#projects" class="translatable" data-en="Projects" data-jp="プロジェクト">Projects</a>
+    <a href="#skills" class="translatable" data-en="Skills" data-jp="スキル">Skills</a>
+    <a href="#achievements" class="translatable" data-en="Achievements" data-jp="実績">Achievements</a>
+    <a href="#contact" class="translatable" data-en="Contact" data-jp="連絡">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="pill-btn outline" id="langBtn" onclick="toggleLang()">日本語 / JP</button>
+    <a href="C:\Ardeku\2025 CV\Specialized CV\Arnav_Sinha_CV_Specialised.pdf" download class="pill-btn translatable" data-en="Download CV" data-jp="履歴書">Download CV</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()" id="hamBtn">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ──────────────── HERO ──────────────── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge translatable" data-en="Open to Opportunities · B.Tech CSE @ LPU" data-jp="機会を求めています · LPU CSE">Open to Opportunities · B.Tech CSE @ LPU</div>
+      <h1 class="hero-name">
+        <span class="translatable" data-en="Arnav" data-jp="アルナブ">Arnav</span><br>
+        <span class="translatable" data-en="Sinha" data-jp="シンハ">Sinha</span>
+      </h1>
+      <p class="hero-role">
+        <span class="typewriter translatable" data-en="AI/ML Engineer · Web Developer · Problem Solver" data-jp="AI/MLエンジニア · ウェブ開発者 · 問題解決者">AI/ML Engineer · Web Developer · Problem Solver</span>
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="cta-btn primary translatable" data-en="View Projects ↓" data-jp="プロジェクトを見る ↓">View Projects ↓</a>
+        <a href="#contact" class="cta-btn ghost translatable" data-en="Get In Touch" data-jp="連絡する">Get In Touch</a>
+      </div>
+      <div class="social-row">
+        <a href="mailto:sinhaarnav716@gmail.com" title="Email">✉</a>
+        <a href="https://linkedin.com/in/arnav-sinha01" target="_blank" title="LinkedIn">in</a>
+        <a href="https://github.com/Arnav-Sinha01" target="_blank" title="GitHub">⌥</a>
+        <a href="https://leetcode.com" target="_blank" title="LeetCode">⟨/⟩</a>
+      </div>
+    </div>
+    <div class="hero-avatar-wrap">
+      <div class="hero-avatar"><img src="./assets/WhatsApp Image 2023-10-24 at 10.49.57.jpg" class="hero-avatar" alt="Arnav Sinha"></div>
+      <!-- ↑ Replace with: <img src="your-photo.jpg" class="hero-avatar" alt="Arnav Sinha"> -->
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────── STATS STRIP ──────────────── -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num" data-target="85" data-suffix="+">0</div> 
+      <div class="stat-label translatable" data-en="LeetCode Problems" data-jp="LeetCode問題">LeetCode Problems</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="5">0</div>
+      <div class="stat-label translatable" data-en="HackerRank Stars (Python & C++)" data-jp="HackerRankスター">HackerRank Stars</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="2">0</div>
+      <div class="stat-label translatable" data-en="Internships Completed" data-jp="完了したインターンシップ">Internships</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="5">0</div>
+      <div class="stat-label translatable" data-en="Certifications Earned" data-jp="取得した認定">Certifications</div>
+    </div>
+  </div>
+</div>
+
+<div class="section reveal" id="about">
+  <div class="section-label translatable" data-en="Who I Am" data-jp="私について">Who I Am</div>
+  <h2 class="section-title translatable" data-en="About Me" data-jp="自己紹介">About Me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="translatable"
+         data-en="I'm a <strong>B.Tech Computer Science & Engineering</strong> student at Lovely Professional University (CGPA: 7.17), driven by a passion for building intelligent, impactful software. Whether it's training an NLP model, designing a real-time desktop dashboard, or crafting responsive web experiences — I bring energy and precision to every build."
+         data-jp="<strong>コンピューターサイエンス&エンジニアリング</strong>の学生（CGPA: 7.17）として、インパクトのあるソフトウェア構築に情熱を注いでいます。">
+        I'm a <strong>B.Tech Computer Science & Engineering</strong> student at Lovely Professional University (CGPA: 7.17), driven by a passion for building intelligent, impactful software. Whether it's training an NLP model, designing a real-time desktop dashboard, or crafting responsive web experiences — I bring energy and precision to every build.
+      </p>
+      <p class="translatable"
+         data-en="I've completed <strong>two internships</strong> (ML & Web Development), solved <strong>85++ coding problems</strong> on LeetCode, and earned proficiency badges in Python and C++ on HackerRank. I'm actively looking for challenging opportunities in software engineering and AI/ML."
+         data-jp="<strong>2つのインターンシップ</strong>（ML・ウェブ開発）を完了し、LeetCodeで<strong>85+問以上</strong>を解き、HackerRankでPythonとC++の熟練バッジを取得しました。">
+        I've completed <strong>two internships</strong> (ML & Web Development), solved <strong>85++ coding problems</strong> on LeetCode, and earned proficiency badges in Python and C++ on HackerRank. I'm actively looking for challenging opportunities in software engineering and AI/ML.
+      </p>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-card">
+        <div class="highlight-icon"><img src="./assets/e0541113-e297-4392-bd70-3c0e0f772f19-cover.png" alt="University Icon" style="width:100%;height:100%;object-fit:cover"></div>
+        <div>
+          <h4 class="translatable" data-en="Lovely Professional University" data-jp="ラブリー・プロフェッショナル大学">Lovely Professional University</h4>
+          <p class="translatable" data-en="B.Tech CSE · CGPA 7.17 · 2023 – Present" data-jp="B.Tech CSE · CGPA 7.17 · 2023年～現在">B.Tech CSE · CGPA 7.17 · 2023 – Present</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">📍</div>
+        <div>
+          <h4 class="translatable" data-en="Based in India" data-jp="インド在住">Based in India</h4>
+          <p class="translatable" data-en="Open to remote & on-site opportunities" data-jp="リモートおよびオンサイトの機会を求めています">Open to remote & on-site opportunities</p>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">🌐</div>
+        <div>
+          <h4 class="translatable" data-en="Languages" data-jp="言語">Languages</h4>
+          <p class="translatable" data-en="English (C2 Proficient · EF SET Certified), Hindi" data-jp="英語（C2 上級）、ヒンディー語">English (C2 Proficient · EF SET Certified), Hindi</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────── EXPERIENCE ──────────────── -->
+<div class="section reveal" id="experience">
+  <div class="section-label translatable" data-en="Work History" data-jp="職歴">Work History</div>
+  <h2 class="section-title translatable" data-en="Internships" data-jp="インターンシップ">Internships</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-card">
+        <div class="tl-header">
+          <div>
+            <div class="tl-title translatable" data-en="Machine Learning Intern" data-jp="機械学習インターン">Machine Learning Intern</div>
+            <div class="tl-org translatable" data-en="S.R. Academy" data-jp="S.R. Academy">S.R. Academy</div>
+          </div>
+          <span class="tl-date translatable" data-en="Aug 2025" data-jp="2025年8月">Aug 2025</span>
+        </div>
+        <ul class="tl-bullets">
+          <li class="translatable" data-en="Developed a 'Question Prediction & Student Analysis' system using ML algorithms, achieving ~85+% prediction accuracy." data-jp="MLアルゴリズムを用いて「問題予測・学生分析」システムを開発し、約85+%の予測精度を達成。">
+            Developed a "Question Prediction & Student Analysis" system using ML algorithms, achieving
+            <span class="metric-badge">~85+% accuracy</span>
+          </li>
+          <li class="translatable" data-en="Scripted Python automation to process 500+ educational records, reducing manual analysis time by 40%." data-jp="Pythonで500件以上の教育データを処理し、手動分析時間を40%削減。">
+            Scripted Python automation to process <span class="metric-badge">500+ records</span>, reducing manual analysis time by <span class="metric-badge">40%</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-card">
+        <div class="tl-header">
+          <div>
+            <div class="tl-title translatable" data-en="Web Development Intern" data-jp="ウェブ開発インターン">Web Development Intern</div>
+            <div class="tl-org translatable" data-en="Medelan Life Sciences Pvt. Ltd." data-jp="Medelan Life Sciences">Medelan Life Sciences Pvt. Ltd.</div>
+          </div>
+          <span class="tl-date translatable" data-en="Jun – Jul 2025" data-jp="2025年6月～7月">Jun – Jul 2025</span>
+        </div>
+        <ul class="tl-bullets">
+          <li class="translatable" data-en="Overhauled 10+ core web pages to align with modern structural design standards." data-jp="10以上の主要ウェブページをモダンなデザイン基準に刷新。">
+            Overhauled <span class="metric-badge">10+ web pages</span> to align with modern structural design standards
+          </li>
+          <li class="translatable" data-en="Resolved 15+ UI inconsistencies using responsive HTML/CSS, improving visual layout consistency by ~20%." data-jp="レスポンシブHTML/CSSで15以上のUI不整合を解消し、視覚的一貫性を約20%改善。">
+            Resolved <span class="metric-badge">15+ UI issues</span> using responsive HTML/CSS, improving layout consistency by <span class="metric-badge">~20%</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────── PROJECTS ──────────────── -->
+<div class="section reveal" id="projects">
+  <div class="section-label translatable" data-en="What I've Built" data-jp="制作物">What I've Built</div>
+  <h2 class="section-title translatable" data-en="Featured Projects" data-jp="注目プロジェクト">Featured Projects</h2>
+  <div class="projects-grid">
+
+    <!-- Project 1 -->
+    <div class="project-card">
+      <div class="project-visual" style="background: linear-gradient(135deg,#1a2b6d,#0d1426);">
+        <div class="project-icon-big"><img src="./assets/Screenshot (118427).png" alt="RTI Project" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="project-label">NLP · Machine Learning</div>
+        <!-- Replace above with: <img src="screenshot1.png" alt="RTI Project" style="width:100%;height:100%;object-fit:cover"> -->
+      </div>
+      <div class="project-body">
+        <h3 class="translatable" data-en="Prompt-Based RTI Classification (Bengali)" data-jp="RTI申請のプロンプトベース分類（ベンガル語）">Prompt-Based RTI Classification (Bengali)</h3>
+        <div class="project-period translatable" data-en="Nov 2025 – Dec 2025" data-jp="2025年11月～12月">Nov 2025 – Dec 2025</div>
+        <p class="translatable"
+           data-en="Automated web tool that classifies Bengali Right to Information queries into government departments (Health, Education, Police) using an mT5 transformer model. Built a custom dataset to overcome data scarcity."
+           data-jp="ベンガル語のRTIクエリを政府省庁に分類するmT5トランスフォーマーモデルを使用した自動化ウェブツール。データ不足を克服するためにカスタムデータセットを構築。">
+          Automated web tool that classifies Bengali Right to Information queries into government departments (Health, Education, Police) using an mT5 transformer model. Built a custom dataset to overcome data scarcity.
+        </p>
+        <div class="tech-tags">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">mT5</span>
+          <span class="tech-tag">Scikit-learn</span>
+          <span class="tech-tag">Streamlit</span>
+          <span class="tech-tag">NLP</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/Arnav-Sinha01/Prompt-Based-Classification-of-RTI-Applications-in-Bengali-Language" target="_blank" class="proj-btn translatable" data-en="GitHub →" data-jp="GitHub →">GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card">
+      <div class="project-visual" style="background: linear-gradient(135deg,#0d3b3b,#0f172a);">
+        <div class="project-icon-big"><img src="./assets/Screenshot (164289).png" alt="RTI Project" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="project-label">Desktop · Python · PyQt6</div>
+      </div>
+      <div class="project-body">
+        <h3 class="translatable" data-en="Real-Time Process Monitoring Dashboard" data-jp="リアルタイムプロセス監視ダッシュボード">Real-Time Process Monitoring Dashboard</h3>
+        <div class="project-period translatable" data-en="Mar 2025 – Apr 2025" data-jp="2025年3月～4月">Mar 2025 – Apr 2025</div>
+        <p class="translatable"
+           data-en="Cross-platform desktop application that monitors CPU, memory, and disk usage in real-time via dynamic interactive charts. Includes a process manager to search, filter, and safely terminate background tasks."
+           data-jp="CPU、メモリ、ディスク使用量をリアルタイムで監視するクロスプラットフォームデスクトップアプリ。バックグラウンドタスクの検索・フィルタリング・終了機能付き。">
+          Cross-platform desktop application that monitors CPU, memory, and disk usage in real-time via dynamic interactive charts. Includes a process manager to search, filter, and safely terminate background tasks.
+        </p>
+        <div class="tech-tags">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">PyQt6</span>
+          <span class="tech-tag">psutil</span>
+          <span class="tech-tag">PyQtGraph</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/Arnav-Sinha01/Real-Time-Process-Monitoring-Dashboard" target="_blank" class="proj-btn translatable" data-en="GitHub →" data-jp="GitHub →">GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ──────────────── SKILLS ──────────────── -->
+<div class="section reveal" id="skills">
+  <div class="section-label translatable" data-en="Tech Stack" data-jp="技術スタック">Tech Stack</div>
+  <h2 class="section-title translatable" data-en="Technical Arsenal" data-jp="技術スキル">Technical Arsenal</h2>
+  <div class="skills-wrapper">
+    <div class="skill-group">
+      <div class="skill-group-title translatable" data-en="Languages" data-jp="言語">Languages</div>
+      <div class="skill-tags">
+  <span class="skill-tag">
+    <span class="s-icon">
+      <img src="./assets/hd-python-logo-symbol-transparent-png-735811696257415dbkifcuokn.png">
+    </span>
+    Python
+  </span>
+
+  <span class="skill-tag">
+    <span class="s-icon">
+      <img src="./assets/png-clipart-c-logo-the-c-programming-language-computer-icons-computer-programming-source-code-programming-miscellaneous-template.png">
+    </span>
+    C++
+  </span>
+
+  <span class="skill-tag">
+    <span class="s-icon">
+      <img src="./assets/png-clipart-java-logo-java-runtime-environment-computer-icons-java-platform-standard-edition-java-miscellaneous-text.png">
+    </span>
+    Java
+  </span>
+
+  <span class="skill-tag">
+    <span class="s-icon">
+      <img src="./assets/609-6093394_python-edit-png-godot-icon-godot-logo-transparent.png">
+    </span>
+    GDScript
+  </span>
+
+  <span class="skill-tag">
+    <span class="s-icon">
+      <img src="./assets/127-1270973_thumb-image-icon-html-css-png-transparent-png.png">
+    </span>
+    HTML/CSS
+  </span>
+</div>
+
+<style>
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.s-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.s-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+</style>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title translatable" data-en="Frameworks & Libraries" data-jp="フレームワーク">Frameworks & Libraries</div>
+      <div class="skill-tags">
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">Streamlit</span>
+        <span class="skill-tag">PyQt6</span>
+        <span class="skill-tag">PyQtGraph</span>
+        <span class="skill-tag">STL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title translatable" data-en="Tools & Platforms" data-jp="ツール">Tools & Platforms</div>
+      <div class="skill-tags">
+        <span class="skill-tag"><span class="s-icon"><img src="./assets/github-logo-png-hd-11659780126wgzczltlbm.png" alt="GitHub Icon"></span>GitHub</span>
+        <span class="skill-tag"><span class="s-icon"><img src="./assets/Godot_logo_original_vertical.svg.png" alt="Godot Icon"></span>Godot</span>
+        <span class="skill-tag"><span class="s-icon"><img src="./assets/images (1).jpg" alt="Docker Icon"></span>Docker</span>
+        <span class="skill-tag"><span class="s-icon"><img src="./assets/png-transparent-blender-logo-tech-companies-thumbnail.png" alt="Blender Icon"></span>Blender</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coding Platforms -->
+  <div class="coding-strip">
+    <div class="coding-card">
+      <div class="coding-logo"><img src="./assets/LeetCode_logo_black.png" alt="LeetCode Icon" style="width:100%;height:100%;object-fit:cover"></div>
+      <div class="coding-info">
+        <h4 class="translatable" data-en="LeetCode" data-jp="LeetCode">LeetCode</h4>
+        <p class="translatable" data-en="85+ Problems Solved" data-jp="85+問解いた">85+ Problems Solved</p>
+      </div>
+    </div>
+    <div class="coding-card">
+      <div class="coding-logo"><img src="./assets/HackerRank_Icon-1000px.png" alt="HackerRank Icon" style="width:100%;height:100%;object-fit:cover"></div>
+      <div class="coding-info">
+        <h4 class="translatable" data-en="HackerRank" data-jp="HackerRank">HackerRank</h4>
+        <p class="translatable" data-en="5★ Python · 5★ C++ · 3★ Java" data-jp="5★ Python · 5★ C++ · 3★ Java">5★ Python · 5★ C++ · 3★ Java</p>
+      </div>
+    </div>
+    <div class="coding-card">
+      <div class="coding-logo"><img src="./assets/1_lI0nR91pNegb9mwLmgNgQQ.png" alt="Competitive Coding Icon" style="width:100%;height:100%;object-fit:cover"></div>
+      <div class="coding-info">
+        <h4 class="translatable" data-en="Competitive Coding" data-jp="競技プログラミング">Competitive Coding</h4>
+        <p class="translatable" data-en="AtCoder · LeetCode · HackerRank" data-jp="AtCoder · LeetCode · HackerRank">AtCoder · LeetCode · HackerRank</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────── ACHIEVEMENTS ──────────────── -->
+<div class="section reveal" id="achievements">
+  <div class="section-label translatable" data-en="Recognition" data-jp="実績">Recognition</div>
+  <h2 class="section-title translatable" data-en="Achievements" data-jp="成果">Achievements</h2>
+  <div class="achievements-grid">
+    <div class="ach-card">
+      <div class="ach-icon"><img src="./assets/HackerRank_Icon-1000px.png" class="cert-thumb" style="width:100%;object-fit:cover" alt=""></div>
+      <h3 class="translatable" data-en="HackerRank Proficiency Badges" data-jp="HackerRankバッジ">HackerRank Proficiency Badges</h3>
+      <p class="translatable" data-en="Earned top-tier star ratings across multiple languages on HackerRank — demonstrating consistent problem-solving discipline." data-jp="HackerRankで複数言語で最高レベルのスターバッジを獲得。">Earned top-tier star ratings across multiple languages on HackerRank — demonstrating consistent problem-solving discipline.</p>
+      <div class="star-row">
+        <span class="star-pill">★★★★★ Python</span>
+        <span class="star-pill">★★★★★ C++</span>
+        <span class="star-pill">★★★ Java</span>
+      </div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon"><img src="./assets/LeetCode_logo_black.png" class="cert-thumb" style="width:100%;object-fit:cover" alt=""></div>
+      <h3 class="translatable" data-en="LeetCode — 85+ Problems Solved" data-jp="LeetCode — 85+問解答">LeetCode — 85+ Problems Solved</h3>
+      <p class="translatable" data-en="Consistently practicing Data Structures & Algorithms on LeetCode, sharpening analytical thinking and coding efficiency." data-jp="LeetCodeでデータ構造とアルゴリズムを継続的に練習し、分析力とコーディング効率を磨いています。">Consistently practicing Data Structures & Algorithms on LeetCode, sharpening analytical thinking and coding efficiency.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon"><img src="./assets/images.jpg" class="cert-thumb" style="width:100%;object-fit:cover" alt=""></div>
+      <h3 class="translatable" data-en="Encrypt Edge Hackathon" data-jp="Encrypt Edgeハッカソン">Encrypt Edge Hackathon</h3>
+      <p class="translatable" data-en="Competed in the 'Encrypt Edge' National Level Hackathon organised by GeeksforGeeks Student Chapter at Lovely Professional University, November 2024." data-jp="2024年11月、LPUのGeeksforGeeks学生チャプター主催の全国レベルハッカソンに参加。">Competed in the "Encrypt Edge" National Level Hackathon by GeeksforGeeks at Lovely Professional University, November 2024.</p>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon"><img src="./assets/efset_logo.jpg" class="cert-thumb" style="width:100%;object-fit:cover" alt=""></div>
+      <h3 class="translatable" data-en="EF SET English C2 Proficient" data-jp="EF SET 英語C2上級">EF SET English C2 Proficient</h3>
+      <p class="translatable" data-en="Achieved C2 (highest level) on the EF Standard English Test, demonstrating full professional proficiency in the English language." data-jp="EF STETでC2（最高レベル）を達成し、英語の完全なプロフェッショナル能力を実証。">Achieved C2 (highest level) on the EF Standard English Test — full professional proficiency.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────── CERTIFICATIONS ──────────────── -->
+<div class="section reveal" id="certificates">
+  <div class="section-label translatable" data-en="Credentials" data-jp="資格">Credentials</div>
+  <h2 class="section-title translatable" data-en="Certifications" data-jp="認定資格">Certifications</h2>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-thumb"><img src="./assets/ywsfykps_1764596324559_page-0001.jpg" class="cert-thumb" style="width:100%;object-fit:cover" alt=""></div>
+      <!-- Replace the div above with your cert image:
+           <img src="your-cert-image.jpg" class="cert-thumb" style="width:100%;object-fit:cover" alt=""> -->
+      <div class="cert-body">
+        <h4 class="translatable" data-en="Essentials Automation Certification" data-jp="Essentials Automation認定">Essentials Automation Certification</h4>
+        <div class="cert-issuer">Automation Anywhere</div>
+        <div class="cert-date translatable" data-en="Dec 2025" data-jp="2025年12月">Dec 2025</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-thumb"><img src="./assets/Screenshot (138818)-2.png" class="cert-thumb" style="width:100%;object-fit:cover" alt=""></div>
+      <div class="cert-body">
+        <h4 class="translatable" data-en="Cloud Computing" data-jp="クラウドコンピューティング">Cloud Computing</h4>
+        <div class="cert-issuer">NPTEL</div>
+        <div class="cert-date translatable" data-en="Apr 2025" data-jp="2025年4月">Apr 2025</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-thumb"><img src="./assets/Screenshot 2026-03-18 113139.png" class="cert-thumb" style="width:100%;object-fit:cover" alt=""></div>
+      <div class="cert-body">
+        <h4 class="translatable" data-en="English Certificate (C2 Proficient)" data-jp="英語証明書（C2上級）">English Certificate (C2 Proficient)</h4>
+        <div class="cert-issuer">EF SET</div>
+        <div class="cert-date translatable" data-en="Nov 2024" data-jp="2024年11月">Nov 2024</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-thumb"><img src="./assets/FreeCodeCamp Responsive Web Design Course\Screenshot (37174).png" class="cert-thumb" style="width:100%;object-fit:cover" alt=""></div>
+      <div class="cert-body">
+        <h4 class="translatable" data-en="Legacy Responsive Web Design" data-jp="レスポンシブウェブデザイン">Legacy Responsive Web Design</h4>
+        <div class="cert-issuer">freeCodeCamp</div>
+        <div class="cert-date translatable" data-en="Dec 2023" data-jp="2023年12月">Dec 2023</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-thumb"><img src="./assets/UC-c5a16f47-5c4e-4a5c-b030-3aaf15160e02.jpg" class="cert-thumb" style="width:100%;object-fit:cover" alt=""></div>
+      <div class="cert-body">
+        <h4 class="translatable" data-en="Blender Environment Artist: 3D Worlds" data-jp="Blender環境アーティスト">Blender Environment Artist: 3D Worlds</h4>
+        <div class="cert-issuer">Udemy</div>
+        <div class="cert-date translatable" data-en="Nov 2023" data-jp="2023年11月">Nov 2023</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────── EDUCATION ──────────────── -->
+<div class="section reveal" id="education">
+  <div class="section-label translatable" data-en="Academic Background" data-jp="学歴">Academic Background</div>
+  <h2 class="section-title translatable" data-en="Education" data-jp="学歴">Education</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-card">
+        <div class="tl-header">
+          <div>
+            <div class="tl-title translatable" data-en="B.Tech — Computer Science & Engineering" data-jp="B.Tech — コンピューターサイエンス">B.Tech — Computer Science & Engineering</div>
+            <div class="tl-org translatable" data-en="Lovely Professional University, Phagwara" data-jp="ラブリー・プロフェッショナル大学">Lovely Professional University, Phagwara</div>
+          </div>
+          <span class="tl-date translatable" data-en="2023 – Present" data-jp="2023年～現在">2023 – Present</span>
+        </div>
+        <ul class="tl-bullets">
+          <li class="translatable" data-en="CGPA: 7.17 · Focused on AI/ML, Data Structures, and Software Engineering." data-jp="CGPA: 7.17 · AI/ML、データ構造、ソフトウェアエンジニアリングに重点。">CGPA: <span class="metric-badge">7.17</span> · Focused on AI/ML, Data Structures, and Software Engineering</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-card">
+        <div class="tl-header">
+          <div>
+            <div class="tl-title translatable" data-en="Intermediate (Class XII)" data-jp="中等教育後期（XII）">Intermediate (Class XII)</div>
+            <div class="tl-org translatable" data-en="Bharat Mata Saraswati Bal Mandir, Narela" data-jp="Bharat Mata Saraswati Bal Mandir, Narela">Bharat Mata Saraswati Bal Mandir, Narela</div>
+          </div>
+          <span class="tl-date translatable" data-en="2021 – 2023" data-jp="2021年～2023年">2021 – 2023</span>
+        </div>
+        <ul class="tl-bullets">
+          <li class="translatable" data-en="Percentage: 64.20%" data-jp="成績: 64.20%">Percentage: <span class="metric-badge">64.20%</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-card">
+        <div class="tl-header">
+          <div>
+            <div class="tl-title translatable" data-en="Matriculation (Class X)" data-jp="中等教育前期（X）">Matriculation (Class X)</div>
+            <div class="tl-org translatable" data-en="St. Thomas School, Indirapuram, Ghaziabad" data-jp="St. Thomas School, Indirapuram, Ghaziabad">St. Thomas School, Indirapuram, Ghaziabad</div>
+          </div>
+          <span class="tl-date translatable" data-en="2020 – 2021" data-jp="2020年～2021年">2020 – 2021</span>
+        </div>
+        <ul class="tl-bullets">
+          <li class="translatable" data-en="Percentage: 89.80%" data-jp="成績: 89.80%">Percentage: <span class="metric-badge">89.80%</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────── COMMUNITY ──────────────── -->
+<div class="section reveal" id="community">
+  <div class="section-label translatable" data-en="Giving Back" data-jp="社会貢献">Giving Back</div>
+  <h2 class="section-title translatable" data-en="Community & Extracurriculars" data-jp="課外活動">Community & Extracurriculars</h2>
+  <div class="community-card">
+    <div class="community-icon">🤝</div>
+    <div>
+      <h3 class="translatable" data-en="Community Development Project (NGO Volunteer)" data-jp="地域開発プロジェクト（NGOボランティア）">Community Development Project (NGO Volunteer)</h3>
+      <p class="translatable"
+         data-en="Participated in a registered NGO's Community Development Project — contributing to real, on-ground social initiatives that made a tangible difference in underprivileged communities."
+         data-jp="登録NGOの地域開発プロジェクトに参加し、恵まれないコミュニティへの実際の社会的取り組みに貢献しました。">
+        Participated in a registered NGO's Community Development Project — contributing to real, on-ground social initiatives that made a tangible difference in underprivileged communities.
+      </p>
+      <div class="contrib-list">
+        <span class="contrib-tag translatable" data-en="🍱 Food Distribution (Slum Areas)" data-jp="🍱 食料配給（スラム地区）">🍱 Food Distribution (Slum Areas)</span>
+        <span class="contrib-tag translatable" data-en="👕 Clothing Collection & Distribution" data-jp="👕 衣類収集・配布">👕 Clothing Collection & Distribution</span>
+        <span class="contrib-tag translatable" data-en="📋 Field Surveys for Community Welfare" data-jp="📋 地域福祉のためのフィールド調査">📋 Field Surveys for Community Welfare</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────── CONTACT ──────────────── -->
+<div class="section reveal" id="contact">
+  <div class="section-label translatable" data-en="Say Hello" data-jp="連絡">Say Hello</div>
+  <h2 class="section-title translatable" data-en="Get In Touch" data-jp="お問い合わせ">Get In Touch</h2>
+  <div class="contact-wrapper">
+    <h3 class="translatable" data-en="Let's Build Something Together" data-jp="一緒に何かを作りましょう">Let's Build Something Together</h3>
+    <p class="translatable"
+       data-en="Whether it's an internship, freelance project, or just a chat about tech — I'm always open. Drop a message and I'll get back to you as soon as possible."
+       data-jp="インターンシップ、フリーランスプロジェクト、または技術についての話し合いなど、いつでも歓迎します。">
+      Whether it's an internship, freelance project, or just a chat about tech — I'm always open. Drop a message and I'll get back to you as soon as possible.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:sinhaarnav716@gmail.com" class="contact-link">
+  <span class="ci">
+    <img src="./assets/0fcf541cbe9e8a08469b9b14a1367e53.jpg" alt="Email Icon">
+  </span>
+  <span class="translatable" data-en="sinhaarnav716@gmail.com" data-jp="sinhaarnav716@gmail.com">
+    sinhaarnav716@gmail.com
+  </span>
+</a>
+
+<a href="https://linkedin.com/in/arnav-sinha01" target="_blank" class="contact-link">
+  <span class="ci">
+    <img src="./assets/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdjk4Mi1kMy0xMC5wbmc.webp" alt="LinkedIn Icon">
+  </span>
+  <span>LinkedIn</span>
+</a>
+
+<a href="https://github.com/Arnav-Sinha01" target="_blank" class="contact-link">
+  <span class="ci">
+    <img src="./assets/github-logo-png-hd-11659780126wgzczltlbm.png" alt="GitHub Icon">
+  </span>
+  <span>GitHub</span>
+</a>
+
+<a href="tel:+919205075804" class="contact-link">
+  <span class="ci">
+    <img src="./assets/8748459.png" alt="Phone Icon">
+  </span>
+  <span>+91 92050 75804</span>
+</a>
+
+<style>
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ci {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ci img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+</style>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────── FOOTER ──────────────── -->
+<footer>
+  <p>Designed & Built by <span>Arnav Sinha</span> · <span id="footerYear"></span></p>
+</footer>
+
+<!-- ──────────────── SCRIPTS ──────────────── -->
+<script>
+  /* ── Year ─────────────────────────────── */
+  document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+  /* ── Sticky nav shadow ────────────────── */
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  /* ── Reveal on scroll ─────────────────── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── Counter animation ────────────────── */
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target;
+        const target = +el.getAttribute('data-target');
+        const suffix = el.getAttribute('data-suffix') || '';
+        let current = 0;
+        const step = Math.ceil(target / 40);
+        const timer = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = current + (suffix || '');
+          if (current >= target) clearInterval(timer);
+        }, 35);
+        counterObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => counterObs.observe(el));
+
+  /* ── Language toggle ──────────────────── */
+  let lang = 'en';
+  function toggleLang() {
+    lang = lang === 'en' ? 'jp' : 'en';
+    const btn = document.getElementById('langBtn');
+    btn.textContent = lang === 'en' ? '日本語 / JP' : 'English / EN';
+    document.querySelectorAll('.translatable').forEach(el => {
+      const val = el.getAttribute('data-' + lang);
+      if (val) el.innerHTML = val;
+    });
+  }
+
+  /* ── Mobile menu ──────────────────────── */
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '64px';
+    links.style.left = '0'; links.style.right = '0';
+    links.style.background = 'rgba(10,17,32,.97)';
+    links.style.padding = '1.5rem 2rem';
+    links.style.gap = '1.5rem';
+  }
+
+  /* ── Smooth active nav highlight ─────── */
+  const sections = document.querySelectorAll('[id]');
+  const navAs = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navAs.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent2)' : '';
+    });
+  });
+</script>
+</body>
+</html>
