@@ -901,17 +901,18 @@
         <div class="project-label">Document AI · Local LLM · API</div>
       </div>
       <div class="project-body">
-        <h3 class="translatable" data-en="MemoForge: Local LLM Study-Pack Generator" data-jp="MemoForge：ローカルLLM学習パック生成">MemoForge: Local LLM Study-Pack Generator</h3>
+        <h3 class="translatable" data-en="MemoForge: Local LLM Study Packs + Ask Your Notes" data-jp="MemoForge：ローカルLLM学習パック＋ノートQ&amp;A">MemoForge: Local LLM Study Packs + Ask Your Notes</h3>
         <div class="project-period translatable" data-en="2025 – 2026" data-jp="2025年～2026年">2025 – 2026</div>
         <p class="translatable"
-           data-en="Turns PDF, Word, PowerPoint and Excel notes into flashcards, summaries and Anki decks with a local LLM, as a desktop app and a REST API. An eval on 20 passages drove the model choice: switching to Qwen2.5-3B lifted valid outputs from 60% to 100% and cut median latency from 27 s to 8.5 s. 66 tests, Docker Compose and CI."
-           data-jp="PDF・Word・PowerPoint・Excelのノートを、ローカルLLMでフラッシュカード、要約、Ankiデッキに変換（デスクトップアプリとREST API）。20文書の評価でモデルを選定：Qwen2.5-3Bへの切替で有効出力が60%→100%、中央値レイテンシが27秒→8.5秒に改善。66件のテスト、Docker Compose、CI。">
-          Turns PDF, Word, PowerPoint and Excel notes into flashcards, summaries and Anki decks with a local LLM, as a desktop app and a REST API. An eval on 20 passages drove the model choice: switching to Qwen2.5-3B lifted valid outputs from 60% to 100% and cut median latency from 27 s to 8.5 s. 66 tests, Docker Compose and CI.
+           data-en="Turns PDF, Word, PowerPoint and Excel notes into flashcards, summaries and Anki decks with a local LLM, and answers questions about them with cited passages (BM25 + embedding retrieval). An eval on 20 passages drove the model choice: Qwen2.5-3B lifted valid outputs from 45% to 100% at a 6.0 s median per chunk. On a SQuAD 2.0 test set, 94.6% of answers cite a passage containing the answer, and 98% of questions the notes don't cover are declined. 81 tests, Docker Compose and CI."
+           data-jp="PDF・Word・PowerPoint・Excelのノートを、ローカルLLMでフラッシュカード、要約、Ankiデッキに変換し、ノートへの質問には出典付きで回答（BM25＋埋め込み検索のRAG）。20文書の評価でモデルを選定：Qwen2.5-3Bで有効出力が45%→100%、中央値6.0秒/チャンク。SQuAD 2.0のテストでは回答の94.6%が正答を含む箇所を引用し、ノート外の質問の98%を回答せずに断る。81件のテスト、Docker Compose、CI。">
+          Turns PDF, Word, PowerPoint and Excel notes into flashcards, summaries and Anki decks with a local LLM, and answers questions about them with cited passages (BM25 + embedding retrieval). An eval on 20 passages drove the model choice: Qwen2.5-3B lifted valid outputs from 45% to 100% at a 6.0 s median per chunk. On a SQuAD 2.0 test set, 94.6% of answers cite a passage containing the answer, and 98% of questions the notes don't cover are declined. 81 tests, Docker Compose and CI.
         </p>
         <div class="tech-tags">
           <span class="tech-tag">Python</span>
           <span class="tech-tag">Ollama</span>
           <span class="tech-tag">FastAPI</span>
+          <span class="tech-tag">RAG</span>
           <span class="tech-tag">PyMuPDF</span>
           <span class="tech-tag">pytest</span>
           <span class="tech-tag">Docker</span>
