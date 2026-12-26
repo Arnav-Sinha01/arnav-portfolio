@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = ("http://", "https://", "mailto:", "tel:", "data:", "javascript:")
+SKIP = ("http://", "https://", "mailto:", "data:", "javascript:")
 
 
 class Page(HTMLParser):

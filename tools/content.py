@@ -13,7 +13,6 @@ def L(en, ja):
 GITHUB = "https://github.com/Arnav-Sinha01"
 SITE = "https://arnav-sinha01.github.io/arnav-portfolio"
 EMAIL = "sinhaarnav716@gmail.com"
-PHONE = "+91 92050 75804"
 LINKEDIN = "https://www.linkedin.com/in/arnav-sinha01"
 ATCODER = "https://atcoder.jp/users/Ardeku01"
 LEETCODE = "https://leetcode.com/u/Ardeku"

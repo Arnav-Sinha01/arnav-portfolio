@@ -393,7 +393,6 @@ def contact(lang):
     <li><a class="btn key" href="mailto:{C.EMAIL}">{icon("mail")}{t(C.DESK["email"], lang)}</a></li>
     <li>{ext(C.LINKEDIN, icon("linkedin") + "LinkedIn", "btn")}</li>
     <li>{ext(C.GITHUB, icon("github") + "GitHub", "btn")}</li>
-    <li><a class="btn" href="tel:{C.PHONE.replace(' ', '')}">{icon("phone")}{C.PHONE}</a></li>
   </ul>
 </section>
 """
