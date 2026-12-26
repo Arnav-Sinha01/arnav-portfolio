@@ -415,11 +415,11 @@ def experience(lang, page):
     items = []
     for e in C.EXPERIENCE:
         pts = "".join(f"<li>{t(x, lang)}</li>" for x in e["points"])
-        items.append(f'<li class="job"><div class="job-when">{t(e["when"], lang)}</div><div class="job-body">'
-                     f'<h3>{e["org"]}</h3><p class="job-role">{t(e["role"], lang)}</p><ul>{pts}</ul></div></li>')
+        items.append(f'<li class="xp"><div class="xp-when">{t(e["when"], lang)}</div><div class="xp-body">'
+                     f'<h3>{e["org"]}</h3><p class="xp-role">{t(e["role"], lang)}</p><ul>{pts}</ul></div></li>')
     return f"""<section class="sec wrap" id="experience" aria-labelledby="experience-title">
   {section_head("experience", lang, "03")}
-  <ol class="jobs">{''.join(items)}</ol>
+  <ol class="xps">{''.join(items)}</ol>
 </section>
 """
 
@@ -474,11 +474,11 @@ def education(lang):
     rows = []
     for e in C.EDUCATION:
         note = f'<p class="edu-note">{t(e["note"], lang)}</p>' if e.get("note") else ""
-        rows.append(f'<li><div class="job-when">{t(e["when"], lang)}</div><div><h3>{t(e["school"], lang)}</h3>'
-                    f'<p class="job-role">{t(e["what"], lang)}</p>{note}</div></li>')
+        rows.append(f'<li><div class="xp-when">{t(e["when"], lang)}</div><div><h3>{t(e["school"], lang)}</h3>'
+                    f'<p class="xp-role">{t(e["what"], lang)}</p>{note}</div></li>')
     return f"""<section class="sec wrap" id="education" aria-labelledby="education-title">
   {section_head("education", lang, "06")}
-  <ol class="jobs edu">{''.join(rows)}</ol>
+  <ol class="xps edu">{''.join(rows)}</ol>
 </section>
 """
 

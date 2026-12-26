@@ -901,3 +901,124 @@ PROJECTS = [
         ],
     },
 ]
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The desk home page: the words around each interactive piece. Numbers come from the project data above.
+
+DESK = {
+    "sub": L("AI/ML engineer. B.Tech Computer Science, graduating 2027. Looking for AI/ML and software roles in "
+             "India, in Japan, or remote.",
+             "AI/MLエンジニア。2027年にB.Tech（コンピューターサイエンス）を卒業予定。インド・日本・リモートでAI/MLや"
+             "ソフトウェア開発の仕事を探しています。"),
+    "lamp": L("Dark mode", "ダークモード"),
+    "cta_work": L("See the work", "作品を見る"),
+    "cta_cv": L("Download CV", "履歴書（PDF）"),
+    "code": L("Code", "コード"),
+    "case": L("Case study", "詳しく見る"),
+    "play": L("Play", "再生"),
+    "pause": L("Pause", "一時停止"),
+    "docflow": {
+        "say": L("A 0.5B model I fine-tuned reads the total correctly on <b>85 of 100</b> phone photos. A model six "
+                 "times its size gets 67.",
+                 "ファインチューニングした0.5Bモデルは、スマホ写真100枚のうち<b>85枚</b>で合計金額を正しく読みます。6倍の"
+                 "大きさのモデルは67枚です。"),
+        "clip": L("The review screen, recorded.", "レビュー画面の録画。"),
+        "receipt_head": L("CORD-v2 TEST RECEIPT, AS THE OCR READ IT", "CORD-v2 テスト用レシート（OCRの読み取り）"),
+        # Lines of cord-014 as RapidOCR read them, misreadings included ("Hushroom", "Chanonile").
+        "items": [("1 Red Velvet Cheese Slc", "38,000"), ("1 Chicken Baked Rice", "55,000"), ("1 Fish n Chips", "65,000"),
+                  ("1 Hushroom Soup", "35,000"), ("1 Chanonile", "25,000"), ("1 Iced Tea", "20,000")],
+        # (label on the receipt, field name, value); the coupon is printed but missing from the record.
+        "fields": [("Subtotal", "subtotal", "238,000"), ("Service", "service", "17,850"), ("PB1 (tax)", "tax", "25,585"),
+                   ("TOTAL", "total", "281,435")],
+        "after": [("Coupon", "100,000", True), ("Cash", "200,000", False), ("Change", "18,565", False)],
+        "record": L("Record", "抽出結果"),
+        "names": {"subtotal": L("subtotal", "小計"), "service": L("service", "サービス料"), "tax": L("tax", "税"),
+                  "total": L("total", "合計")},
+        "sum": L("238,000 + 17,850 + 25,585 = 281,435. The total adds up.", "238,000 + 17,850 + 25,585 = 281,435。合計は合っています。"),
+        "hanko": L("Checked", "検査済"),
+        "odd": L("Cash minus change is 100,000 short of the total, so it went to a person. The printed coupon "
+                 "explains the gap, and I approved it.",
+                 "ただし、現金からお釣りを引くと合計に100,000足りないため、人の確認に回りました。印字されたクーポンで"
+                 "説明がつくので、承認しました。"),
+        "again": L("Scan it again", "もう一度読み取る"),
+    },
+    "sba": {
+        "big": L("Will a small-business loan fail within three years? You're the lender. Slide to turn away the "
+                 "riskiest ones.",
+                 "中小企業向けの融資は、3年以内に貸し倒れになるのか。あなたが貸し手です。スライダーで、リスクの高い融資から"
+                 "断ってみてください。"),
+        "demo": L("Score a loan", "融資を採点する"),
+        "clip": L("The live demo, recorded.", "公開中のデモの録画。"),
+        "aria": L("1,000 dots in ten columns, safest to riskiest. Failed loans per hundred: {list}.",
+                  "安全な順に10列、1,000個の点。100件あたりの貸し倒れ：{list}。"),
+        "tell0": L("Point at a column, or tap it to turn away everything from there up.",
+                   "列を指すと説明が出ます。タップすると、その列から右をすべて断ります。"),
+        "tell": L("Group {g} of 10: {r}% of these loans failed.", "10グループ中{g}番目：この融資の{r}%が貸し倒れになりました。"),
+        "table": L("The same numbers as a table", "同じ数値を表で見る"),
+        "th": (L("Group, safest to riskiest", "グループ（安全→高リスク）"), L("Loans that failed", "貸し倒れ率")),
+        "label": L("Turn away the riskiest {out} of 10 groups", "リスクの高い順に{out}グループを断る（10グループ中）"),
+        "res": L("You avoid <b>{a}%</b> of the failures and turn away {n}% of borrowers.",
+                 "貸し倒れの<b>{a}%</b>を避け、借り手の{n}%を断ることになります。"),
+        "cap": L("Each column shows 100 loans at the failure rate measured for that tenth of 87,605 test loans (2022 to "
+                 "2023), rounded. Red loans failed.",
+                 "各列は100件の融資です。2022〜2023年のテスト用融資87,605件を10等分し、それぞれで実際に測った貸し倒れ率を"
+                 "丸めて表しています。赤い点が貸し倒れです。"),
+    },
+    "jlpt": {
+        "big": L("The study app I built for the exam I was taking. It teaches kana to N3 and works offline.",
+                 "自分が受ける試験のために作った学習アプリです。かなからN3までを扱い、オフラインで動きます。"),
+        "say": L("3,454 words, 612 kanji. I sat N3 in December 2026; the result is pending.",
+                 "単語3,454語、漢字612字。2026年12月にN3を受験し、結果待ちです。"),
+        "demo": L("Open the app", "アプリを開く"),
+        "clip": L("The app, recorded.", "アプリの録画。"),
+        "aria": L("Stroke order of a kanji", "漢字の筆順"),
+        "draw": L("Draw it", "書き順を見る"),
+        "next": L("Next kanji", "次の漢字"),
+        "wipe": L("Erase mine", "自分の線を消す"),
+        "pen": L("Trace over it with a finger or the mouse.", "指かマウスでなぞれます。"),
+    },
+    "runescan": {
+        "say": L("Its default model passes every check on <b>93.5%</b> of 31 test passages. A 3B model got 71%.",
+                 "標準モデルは、テスト用の31の文章の<b>93.5%</b>ですべてのチェックを通過します。3Bモデルは71%でした。"),
+        "lens": L("Show the English translation", "英訳を表示"),
+        "jp": "このレシート、<br>合計が合わない！",
+        "en": L("This receipt<br>doesn't add up!", "This receipt<br>doesn't add up!"),
+        "cap": L("Move over the bubble, or tap it. Drawn and translated for this page; it isn't model output.",
+                 "吹き出しにカーソルを重ねるか、タップしてください。このページのために描いて訳したもので、モデルの出力では"
+                 "ありません。"),
+    },
+    "rti": {
+        "say": L("Sends Bengali applications to the right one of 20 government authorities, after training only on "
+                 "English. Each envelope is one of the 60 Bengali test applications.",
+                 "英語だけで学習したうえで、ベンガル語の申請を20の政府機関のうち正しい機関へ振り分けます。封筒1つが、"
+                 "ベンガル語のテスト用申請60件のうちの1件です。"),
+        "a": L("Word-matching baseline: <b>3 of 60</b> correct.", "単語一致のベースライン：60件中<b>3件</b>正解。"),
+        "b": L("My router: <b>43 of 60</b> correct.", "自作のルーター：60件中<b>43件</b>正解。"),
+        "to_b": L("Switch to my router", "自作のルーターに切り替える"),
+        "to_a": L("Back to the baseline", "ベースラインに戻す"),
+        "counts": (3, 43, 60),
+    },
+    "memoforge": {
+        "say": L("Turns lecture notes into flashcards on your own computer, and answers questions with the passages it "
+                 "used.",
+                 "講義ノートを自分のPC上で単語カードにし、質問には使った箇所を示して答えます。"),
+        "q": L("Why keep a test set locked away until the end?", "テストデータを最後まで封印しておくのはなぜ？"),
+        "a": L("Every peek lets you tune to it. After enough peeks, the score is about you, not the model.",
+               "見るたびに、それに合わせて調整してしまうから。何度も見れば、スコアはモデルではなく自分の調整の結果になる。"),
+        "q_label": L("Question", "質問"),
+        "a_label": L("Answer", "答え"),
+        "by": L("A card written for this page, in MemoForge's format.", "このページ用に書いたカードです（MemoForgeの形式）。"),
+    },
+    "nums": [
+        ("docflow", L("of receipt totals read right from phone photos by a fine-tuned 0.5B model",
+                      "スマホ写真のレシート合計を、ファインチューニングした0.5Bモデルが正しく読んだ割合")),
+        ("sba", L("of failed loans fall in the tenth the model rates riskiest", "モデルが最もリスクが高いとした10%に入った貸し倒れの割合")),
+        ("runescan", L("of test passages pass every translation check", "すべての翻訳チェックを通過したテスト文の割合")),
+        ("rti", L("of Bengali applications routed right after training on English", "英語だけで学習し、ベンガル語の申請を正しく振り分けた割合")),
+    ],
+    "credits": L("Kanji strokes: KanjiVG, CC BY-SA 3.0. Receipt photos and text: CORD-v2, CC BY 4.0. Fonts: Familjen "
+                 "Grotesk, Sometype Mono and Reenie Beanie, SIL Open Font License.",
+                 "漢字の筆順：KanjiVG（CC BY-SA 3.0）。レシートの写真と文字：CORD-v2（CC BY 4.0）。フォント：Familjen "
+                 "Grotesk、Sometype Mono、Reenie Beanie（SIL Open Font License）。"),
+}

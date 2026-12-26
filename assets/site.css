@@ -356,14 +356,14 @@ a.shot:hover img { transform: scale(1.012); }
 .prose p + p { margin-top: 14px; }
 .about p { font-size: 18px; line-height: 1.65; }
 .about p:first-child { color: var(--ink); }
-.jobs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.jobs > li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 28px; padding-block: 26px; border-bottom: 1px solid var(--line); }
-.job-when { font: 500 13px/1.75 var(--mono); color: var(--muted); }
-.jobs h3 { font-size: 21px; letter-spacing: -0.02em; }
-.job-role { color: var(--ink-2); margin: 2px 0 12px; }
-.jobs ul { margin: 0; padding-left: 18px; color: var(--ink-2); display: grid; gap: 6px; max-width: 72ch; }
-.jobs li::marker { color: var(--accent); }
-.edu .job-role { margin-bottom: 0; }
+.xps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.xps > li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 28px; padding-block: 26px; border-bottom: 1px solid var(--line); }
+.xp-when { font: 500 13px/1.75 var(--mono); color: var(--muted); }
+.xps h3 { font-size: 21px; letter-spacing: -0.02em; }
+.xp-role { color: var(--ink-2); margin: 2px 0 12px; }
+.xps ul { margin: 0; padding-left: 18px; color: var(--ink-2); display: grid; gap: 6px; max-width: 72ch; }
+.xps li::marker { color: var(--accent); }
+.edu .xp-role { margin-bottom: 0; }
 .edu-note { color: var(--muted); font-size: 14.5px; margin-top: 8px; max-width: 72ch; }
 
 /* skills table */
@@ -498,7 +498,7 @@ a.shot:hover img { transform: scale(1.012); }
   .feature { grid-template-columns: minmax(0, 1fr); }
   .feature:nth-child(even) .feature-media { order: 0; }
   .more-list { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .jobs > li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .xps > li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .case-sec { grid-template-columns: minmax(0, 1fr); }
   .case-sec > :not(h2) { grid-column: 1; }
   .case-sec > h2 { position: static; }
