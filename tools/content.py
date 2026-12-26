@@ -158,12 +158,13 @@ SECTIONS = {
 
 ABOUT = [
     L("I like knowing whether something works before I say it does. So before a test set is scored I write down how "
-      "the model will be chosen, and the test is scored once. Before trusting a score I look for leaks: a loan field "
+      "the model will be chosen, and if a test set gets used more than once, the write-up says so. Before trusting a "
+      "score I look for leaks: a loan field "
       "that is only filled in after the loan fails, template queries that contain their own label, receipts that "
       "appear in both the training and the test split. All three happened in these projects, and each changed the "
       "result.",
       "「動く」と言う前に、本当に動くかを確かめたいと考えています。そのため、テストデータで評価する前にモデルの選び方を書き残し、"
-      "テストは1回だけ実施します。スコアを信じる前に、リーク（答えの混入）がないかも調べます。貸し倒れの後に記入される融資の項目、"
+      "同じテストデータを2回以上使った場合はそのことを明記します。スコアを信じる前に、リーク（答えの混入）がないかも調べます。貸し倒れの後に記入される融資の項目、"
       "ラベル名をそのまま含むテンプレート文、学習用とテスト用の両方に入っているレシート。この3つはどれも実際に見つかり、結果が"
       "変わりました。"),
     L("Then I ship it the way it would be used: a service with an API, tests in CI, a Docker image where it makes "
@@ -912,8 +913,14 @@ DESK = {
              "AI/MLエンジニア。2027年にB.Tech（コンピューターサイエンス）を卒業予定。インド・日本・リモートでAI/MLや"
              "ソフトウェア開発の仕事を探しています。"),
     "lamp": L("Dark mode", "ダークモード"),
-    "cta_work": L("See the work", "作品を見る"),
+    "cta_work": L("See my projects", "プロジェクトを見る"),
     "cta_cv": L("Download CV", "履歴書（PDF）"),
+    "try": L("Try the demo", "デモを試す"),
+    "how": L("How it works", "仕組みを見る"),
+    "open": L("Open the demo", "デモを開く"),
+    "open_aria": L("Open the {name} demo", "{name}のデモを開く"),
+    "here": L("Try it here", "ここで試せます"),
+    "email": L("Email me", "メールを送る"),
     "code": L("Code", "コード"),
     "case": L("Case study", "詳しく見る"),
     "play": L("Play", "再生"),
@@ -1017,8 +1024,9 @@ DESK = {
         ("runescan", L("of test passages pass every translation check", "すべての翻訳チェックを通過したテスト文の割合")),
         ("rti", L("of Bengali applications routed right after training on English", "英語だけで学習し、ベンガル語の申請を正しく振り分けた割合")),
     ],
-    "credits": L("Kanji strokes: KanjiVG, CC BY-SA 3.0. Receipt photos and text: CORD-v2, CC BY 4.0. Fonts: Familjen "
-                 "Grotesk, Sometype Mono and Reenie Beanie, SIL Open Font License.",
-                 "漢字の筆順：KanjiVG（CC BY-SA 3.0）。レシートの写真と文字：CORD-v2（CC BY 4.0）。フォント：Familjen "
-                 "Grotesk、Sometype Mono、Reenie Beanie（SIL Open Font License）。"),
+    "credits": L("Kanji strokes: KanjiVG, CC BY-SA 3.0. Receipt photos and text: CORD-v2, CC BY 4.0. Logos: Simple "
+                 "Icons, CC0; each belongs to its owner. Fonts: Familjen Grotesk and Sometype Mono, SIL Open Font "
+                 "License.",
+                 "漢字の筆順：KanjiVG（CC BY-SA 3.0）。レシートの写真と文字：CORD-v2（CC BY 4.0）。ロゴ：Simple Icons（CC0。"
+                 "各ロゴの権利は各社に帰属）。フォント：Familjen Grotesk、Sometype Mono（SIL Open Font License）。"),
 }

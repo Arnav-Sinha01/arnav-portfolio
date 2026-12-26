@@ -96,11 +96,16 @@ ICONS = {
     "linkedin": '<svg class="icon fill" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>',
     "mail": '<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
     "phone": '<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>',
+    "play": '<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',
+    "doc": '<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/></svg>',
+    "download": '<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>',
+    "south": '<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
 }
 
 
-def icon(name):
-    return ICONS[name]
+def icon(name, cls=""):
+    svg = ICONS[name]
+    return svg.replace('class="icon', f'class="icon {cls}', 1) if cls else svg
 
 
 def ext(href, text, cls="", extra=""):
@@ -238,7 +243,7 @@ def topbar(lang, page):
     <nav class="nav" id="nav" aria-label="{'メイン' if lang == 'ja' else 'Main'}">{nav}</nav>
     <div class="actions">
       <a class="lang" href="{rel(here, out_path(other, page))}" hreflang="{other}" lang="{other}" title="{attr(t(C.UI['lang_switch_label'], lang))}">{t(C.UI["lang_switch"], lang)}</a>
-      <button id="lamp" type="button" aria-pressed="false">{t(C.DESK["lamp"], lang)}</button>
+      <button id="lamp" type="button" aria-pressed="false" aria-label="{attr(t(C.DESK['lamp'], lang))}">{t(C.DESK["lamp"], lang)}</button>
       <details class="pop cv-menu">
         <summary class="btn btn-sm">{t(C.UI["cv"], lang)}{icon("down")}</summary>
         <div class="pop-body"><p class="pop-title">{t(C.UI["cv_title"], lang)}</p>{cvs}<p class="pop-note">{t(C.UI["cv_note"], lang)} <a href="{rel(here, "resume.txt")}">{t(C.UI["cv_text"], lang)}</a></p></div>
