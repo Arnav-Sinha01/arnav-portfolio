@@ -277,49 +277,8 @@ def section_head(key, lang, num=None):
 # Home
 
 
-def hero(lang, page):
-    p = out_path(lang, page)
-    facts = "".join(f"<div><dt>{t(k, lang)}</dt><dd>{t(v, lang)}</dd></div>" for k, v in C.HERO["facts"])
-    kana = '<p class="kana" lang="ja">アルナブ・シンハ</p>' if lang == "ja" else ""
-    default_cv = C.CVS[0]["file"]
-    return f"""<section class="hero wrap" aria-labelledby="hero-name">
-  <div class="hero-text">
-    <p class="eyebrow"><span class="avail" aria-hidden="true"></span>{t(C.HERO["eyebrow"], lang)}</p>
-    {kana}<h1 id="hero-name" class="name">Arnav Sinha</h1>
-    <p class="lede">{t(C.HERO["lede"], lang)}</p>
-    <p class="sub">{t(C.HERO["sub"], lang)}</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="{rel(p, "assets/cv/" + default_cv)}" download>{icon("file")}{'履歴書（PDF）' if lang == 'ja' else 'Download CV'}</a>
-      <a class="btn" href="#work">{'プロジェクトを見る' if lang == 'ja' else 'See the work'}{icon("arrow")}</a>
-      <span class="socials">
-        {ext(C.GITHUB, icon("github"), "icon-btn", ' aria-label="GitHub"')}
-        {ext(C.LINKEDIN, icon("linkedin"), "icon-btn", ' aria-label="LinkedIn"')}
-        <a class="icon-btn" href="mailto:{C.EMAIL}" aria-label="{'メール' if lang == 'ja' else 'Email'}">{icon("mail")}</a>
-      </span>
-    </div>
-  </div>
-  <div class="hero-side">
-    <div class="portrait">{img("arnav", "Arnav Sinha", p, "portrait-img", "(max-width: 860px) 60vw, 340px", eager=True)}</div>
-    <dl class="facts">{facts}</dl>
-  </div>
-</section>
-"""
 
 
-def proof(lang, page):
-    p = out_path(lang, page)
-    tiles = []
-    for x in C.PROOF:
-        proj = PROJECTS[x["project"]]
-        tiles.append(
-            f'<li class="proof-item"><p class="proof-v">{x["value"]}</p><p class="proof-l">{t(x["label"], lang)}</p>'
-            f'<p class="proof-links"><a href="{rel(p, out_path(lang, "work/" + proj["slug"] + "/"))}">{proj["name"]}{icon("arrow")}</a>'
-            f'{ext(x["href"], t(C.UI["evidence"], lang) + icon("out"), "muted-link")}</p></li>')
-    return f"""<section class="proof wrap" aria-label="{'主な結果' if lang == 'ja' else 'Results'}">
-  <ul class="proof-grid">{''.join(tiles)}</ul>
-  <p class="proof-note">{fill(t(C.PROOF_NOTE, lang))}</p>
-</section>
-"""
 
 
 def project_links(p, lang, page, case=True):
@@ -334,45 +293,6 @@ def project_links(p, lang, page, case=True):
     return '<div class="links">' + "".join(out) + "</div>"
 
 
-def mini_stats(p, lang, n=3):
-    items = "".join(f'<li><b>{fill(v, p["slug"])}</b><span>{t(lbl, lang)}</span></li>' for v, lbl in p["stats"][:n])
-    return f'<ul class="mini-stats">{items}</ul>'
-
-
-def featured(p, lang, page):
-    here = out_path(lang, page)
-    media_name = p.get("media", {}).get("img")
-    if media_name and has_image(media_name):
-        media = (f'<a class="shot" href="{rel(here, out_path(lang, "work/" + p["slug"] + "/"))}" tabindex="-1" aria-hidden="true">'
-                 f'{img(media_name, t(p["media"]["alt"], lang), here, "", "(max-width: 860px) 100vw, 600px")}</a>')
-    else:
-        media = f'<div class="shot shot-chart">{figure(p["chart"], lang, compact=True, rows=MINI.get(p["slug"]), table=False)}</div>'
-    return f"""<article class="feature" id="p-{p['slug']}">
-  <div class="feature-media">{media}</div>
-  <div class="feature-text">
-    <p class="kicker">{t(p['kicker'], lang)} <span>· {t(p['year'], lang)}</span></p>
-    <h3><a href="{rel(here, out_path(lang, 'work/' + p['slug'] + '/'))}">{p['name']}</a></h3>
-    <p class="tagline">{t(p['tagline'], lang)}</p>
-    {mini_stats(p, lang)}
-    {chips(p['stack'][:7])}
-    {project_links(p, lang, page)}
-  </div>
-</article>
-"""
-
-
-def card(p, lang, page):
-    here = out_path(lang, page)
-    case = rel(here, out_path(lang, "work/" + p["slug"] + "/"))
-    return f"""<article class="card" id="p-{p['slug']}">
-  {figure(p['chart'], lang, compact=True, rows=MINI[p['slug']], table=False)}
-  <p class="kicker">{t(p['kicker'], lang)}</p>
-  <h3><a href="{case}" class="stretch">{p['name']}</a></h3>
-  <p>{t(p['summary'], lang)}</p>
-  {chips(p['stack'][:5])}
-  <div class="card-links"><a href="{case}">{t(C.UI['case'], lang)}{icon('arrow')}</a>{ext(p['code'], t(C.UI['code'], lang) + icon('out'), 'muted-link')}</div>
-</article>
-"""
 
 
 def more_work(lang):
@@ -383,24 +303,6 @@ def more_work(lang):
     return f'<div class="more"><h3 class="more-title">{t(C.SECTIONS["more"][0], lang)}</h3><ul class="more-list">{"".join(rows)}</ul></div>'
 
 
-def work_lede(lang):
-    live = [PROJECTS[s]["name"] for s in FEATURED + GRID if has_demo(PROJECTS[s])]
-    names = "、".join(live) if lang == "ja" else (", ".join(live[:-1]) + " and " + live[-1] if len(live) > 1 else live[0])
-    if lang == "ja":
-        return f"6つのプロジェクトです。{names}はブラウザで試せます。"
-    return f"Six projects. {names} can be tried in a browser."
-
-
-def work(lang, page):
-    feats = "".join(featured(PROJECTS[s], lang, page) for s in FEATURED)
-    cards = "".join(card(PROJECTS[s], lang, page) for s in GRID)
-    return f"""<section class="sec wrap" id="work" aria-labelledby="work-title">
-  {section_head("work", lang, "01").replace("{work_lede}", work_lede(lang))}
-  <div class="features">{feats}</div>
-  <div class="cards">{cards}</div>
-  {more_work(lang)}
-</section>
-"""
 
 
 def about(lang):
@@ -459,7 +361,7 @@ def credentials(lang, page):
             f'<p class="cert-when">{t(c["when"], lang)}</p>{note}<p class="cert-links">{"".join(links)}</p></div></li>')
     more = "".join(f"<li>{t(x, lang)}</li>" for x in C.CERTS_MORE)
     ach = "".join(
-        (f'<li class="ach">' + (f'<a href="{a["href"]}" rel="noopener">' if a.get("href") else "<div>")
+        ('<li class="ach">' + (f'<a href="{a["href"]}" rel="noopener">' if a.get("href") else "<div>")
          + f'<b>{a["value"]}</b><span>{t(a["label"], lang)}</span>' + (icon("out") + "</a>" if a.get("href") else "</div>") + "</li>")
         for a in C.ACHIEVEMENTS)
     return f"""<section class="sec wrap" id="credentials" aria-labelledby="credentials-title">
@@ -520,13 +422,6 @@ def home(lang):
     return desk.home(lang, sys.modules[__name__])
 
 
-def home_v1(lang):
-    page = ""
-    top, _ = head(lang, page, t(C.META["title"], lang), t(C.META["description"], lang), person_ld())
-    body = (topbar(lang, page) + '<main id="main">' + hero(lang, page) + proof(lang, page) + work(lang, page)
-            + about(lang) + experience(lang, page) + skills(lang, page) + credentials(lang, page) + education(lang)
-            + contact(lang) + "</main>")
-    return top + body + footer(lang, page)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -609,7 +504,6 @@ def code_ld(p, lang):
 
 
 def not_found():
-    page = "404.html"
     top, _ = head("en", "", "Page not found · Arnav Sinha", "This page doesn't exist.")
     top = top.replace(f'<link rel="canonical" href="{url("en", "")}">\n', "")
     # 404.html is served from any depth, so its links must be absolute.

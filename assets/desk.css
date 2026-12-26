@@ -151,3 +151,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .nums a{display:inline-block;margin-top:12px;font-weight:700}.here{display:inline-block;font-weight:700;font-size:15px;background:var(--y);padding:4px 9px;margin-bottom:16px}.genko #trace{top:auto}
 @media(max-width:560px){.go .key,.cta .key{flex:1 1 100%;justify-content:center}.go.piece .key{flex:0 1 auto}}
 .genko .sq #trace{left:2px;top:2px}.pop:not([open]) .pop-body{display:none}
+.nums a{display:block;width:fit-content}.pair .tech{padding-top:26px}.go .key,.cta .key{padding:12px 13px;font-size:15.5px;white-space:nowrap}.go,.cta{gap:9px}
+@media(max-width:560px){.go .key,.cta .key{flex:1 1 40%}.go .key:not(.line),.cta .key:not(.line){flex-basis:100%}}
+.key.line .out{display:none}
