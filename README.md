@@ -12,6 +12,7 @@ browser, or run `python -m http.server` in this folder and go to <http://localho
 The projects on the page each have their own repo:
 
 - [DocFlow](https://github.com/Arnav-Sinha01/docflow), receipt and invoice processing with human review
+- [SBA Loan Risk](https://github.com/Arnav-Sinha01/sba-loan-risk), a credit-risk model on public US small-business loans
 - [RuneScan](https://github.com/Arnav-Sinha01/runescan), an offline screen translator
 - [JLPT Crunch](https://github.com/Arnav-Sinha01/jlpt-crunch), a Japanese study app
 - [MemoForge](https://github.com/Arnav-Sinha01/MemoForger), study packs and Q&A over your own notes with a local LLM

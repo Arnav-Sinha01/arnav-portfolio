@@ -814,9 +814,9 @@
         <h3 class="translatable" data-en="DocFlow: Receipt & Invoice Processing with Human Review" data-jp="DocFlow：人間レビュー付き領収書・請求書処理">DocFlow: Receipt & Invoice Processing with Human Review</h3>
         <div class="project-period translatable" data-en="2026" data-jp="2026年">2026</div>
         <p class="translatable"
-           data-en="Reads receipts and invoices (PDFs, scans, photos) with OCR, extracts fields with regex rules and, only when they fail, a schema-constrained local LLM, then checks the arithmetic. On 100 held-out CORD receipts: 88% of totals correct, and 77% auto-approved at 97.4% accuracy, with the LLM needed for only a third. The rest go to a review queue with an audit trail. Also: a FastAPI + PostgreSQL service, an MCP server, a guard-railed tool-calling agent, a Playwright RPA bot, n8n alerts over signed webhooks, 91 tests and Docker."
-           data-jp="領収書・請求書（PDF・スキャン・写真）をOCRで読み取り、正規表現ルールで項目を抽出。失敗時のみスキーマ制約付きローカルLLMを使い、金額の整合性を検証。CORDの未使用テスト100件で合計金額の正解率88%、77%を自動承認（その正解率97.4%）、LLMを使ったのは約3分の1のみ。残りは監査ログ付きのレビューキューへ。FastAPI＋PostgreSQL、MCPサーバー、ガードレール付きツール呼び出しエージェント、Playwright RPAボット、署名付きWebhookによるn8n通知、91件のテスト、Docker。">
-          Reads receipts and invoices (PDFs, scans, photos) with OCR, extracts fields with regex rules and, only when they fail, a schema-constrained local LLM, then checks the arithmetic. On 100 held-out CORD receipts: 88% of totals correct, and 77% auto-approved at 97.4% accuracy, with the LLM needed for only a third. The rest go to a review queue with an audit trail. Also: a FastAPI + PostgreSQL service, an MCP server, a guard-railed tool-calling agent, a Playwright RPA bot, n8n alerts over signed webhooks, 91 tests and Docker.
+           data-en="Reads receipts and invoices (PDFs, scans, photos) with OCR, extracts fields with regex rules, calls a local LLM only when they fail, then checks the arithmetic and that the total is printed in the text. A Qwen2.5-0.5B fine-tuned with LoRA on a 4 GB laptop GPU gets 85% of totals on 100 held-out photo receipts, against 67% for a model six times its size, in 0.7 s instead of 8.2 s. The model was chosen on validation by a rule fixed in advance, and the test was run once. Receipts that don't reconcile go to a review queue with an audit trail. Also: a FastAPI + PostgreSQL service, an MCP server, a guard-railed tool-calling agent, a Playwright RPA bot, n8n alerts over signed webhooks, 105 tests and Docker."
+           data-jp="領収書・請求書（PDF・スキャン・写真）をOCRで読み取り、正規表現ルールで項目を抽出。失敗時のみローカルLLMを使い、金額の整合性と合計が本文に印字されているかを検証。4GBのノートPC用GPUでLoRA微調整したQwen2.5-0.5Bは、未使用の写真レシート100件で合計金額の正解率85%（6倍の大きさのモデルは67%）、処理時間は8.2秒から0.7秒に短縮。モデルは事前に決めた基準で検証データから選び、テストは1回だけ実施。整合しないものは監査ログ付きのレビューキューへ。FastAPI＋PostgreSQL、MCPサーバー、ガードレール付きツール呼び出しエージェント、Playwright RPAボット、署名付きWebhookによるn8n通知、105件のテスト、Docker。">
+          Reads receipts and invoices (PDFs, scans, photos) with OCR, extracts fields with regex rules, calls a local LLM only when they fail, then checks the arithmetic and that the total is printed in the text. A Qwen2.5-0.5B fine-tuned with LoRA on a 4 GB laptop GPU gets 85% of totals on 100 held-out photo receipts, against 67% for a model six times its size, in 0.7 s instead of 8.2 s. The model was chosen on validation by a rule fixed in advance, and the test was run once. Receipts that don't reconcile go to a review queue with an audit trail. Also: a FastAPI + PostgreSQL service, an MCP server, a guard-railed tool-calling agent, a Playwright RPA bot, n8n alerts over signed webhooks, 105 tests and Docker.
         </p>
         <div class="tech-tags">
           <span class="tech-tag">Python</span>
@@ -824,6 +824,7 @@
           <span class="tech-tag">PostgreSQL</span>
           <span class="tech-tag">RapidOCR</span>
           <span class="tech-tag">Ollama</span>
+          <span class="tech-tag">LoRA (PEFT)</span>
           <span class="tech-tag">MCP</span>
           <span class="tech-tag">Playwright</span>
           <span class="tech-tag">n8n</span>
@@ -831,6 +832,35 @@
         </div>
         <div class="project-links">
           <a href="https://github.com/Arnav-Sinha01/docflow" target="_blank" rel="noopener" class="proj-btn translatable" data-en="GitHub →" data-jp="GitHub →">GitHub →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SBA Loan Risk -->
+    <div class="project-card">
+      <div class="project-visual" style="background: linear-gradient(135deg,#1d4a6d,#0d1a26);">
+        <div class="project-icon-big">📉</div>
+        <div class="project-label">Tabular ML · Credit Risk</div>
+      </div>
+      <div class="project-body">
+        <h3 class="translatable" data-en="SBA Loan Risk: Credit-Risk Model on 640k Public Loans" data-jp="SBA Loan Risk：64万件の公開融資データによる信用リスクモデル">SBA Loan Risk: Credit-Risk Model on 640k Public Loans</h3>
+        <div class="project-period translatable" data-en="2026" data-jp="2026年">2026</div>
+        <p class="translatable"
+           data-en="Predicts whether a US Small Business Administration loan will be charged off within 36 months, using only what is known at approval. Trained on 2010–16, tuned and compared on 2017–18, and tested once on 2022–23, after a leak audit found and dropped columns that change once a loan goes bad. Calibrated logistic regression beat LightGBM on the test years (PR-AUC 0.080 against 0.067, base rate 0.025), and its riskiest tenth of loans holds 33% of the charge-offs. Scores come from a FastAPI service and a CLI with reason codes, built from the same SQL feature code as training, with CI on GitHub Actions."
+           data-jp="米国中小企業庁（SBA）の融資が36か月以内に貸し倒れになるかを、承認時点で分かる情報だけで予測。2010〜16年で学習、2017〜18年で調整・比較し、2022〜23年で1回だけテスト。リーク監査で、貸し倒れ後に変わる列を見つけて除外。テスト期間では校正済みロジスティック回帰がLightGBMを上回り（PR-AUC 0.080対0.067、基準率0.025）、リスク上位10%の融資に貸し倒れの33%が集中。FastAPIサービスとCLIで理由コード付きのスコアを返し、特徴量は学習と同じSQLで作成。GitHub ActionsでCI。">
+          Predicts whether a US Small Business Administration loan will be charged off within 36 months, using only what is known at approval. Trained on 2010–16, tuned and compared on 2017–18, and tested once on 2022–23, after a leak audit found and dropped columns that change once a loan goes bad. Calibrated logistic regression beat LightGBM on the test years (PR-AUC 0.080 against 0.067, base rate 0.025), and its riskiest tenth of loans holds 33% of the charge-offs. Scores come from a FastAPI service and a CLI with reason codes, built from the same SQL feature code as training, with CI on GitHub Actions.
+        </p>
+        <div class="tech-tags">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">DuckDB</span>
+          <span class="tech-tag">pandas</span>
+          <span class="tech-tag">scikit-learn</span>
+          <span class="tech-tag">LightGBM</span>
+          <span class="tech-tag">FastAPI</span>
+          <span class="tech-tag">GitHub Actions</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/Arnav-Sinha01/sba-loan-risk" target="_blank" rel="noopener" class="proj-btn translatable" data-en="GitHub →" data-jp="GitHub →">GitHub →</a>
         </div>
       </div>
     </div>
