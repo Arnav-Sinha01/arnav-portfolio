@@ -1,0 +1,127 @@
+Arnav Sinha
+AI/ML engineer · B.Tech CSE, graduating 2027
+
+I build document AI and local LLM systems, and the tests that show whether they work.
+Final-year Computer Science student at Lovely Professional University. Each project below runs its tests in CI and says what it can't do yet, and the machine-learning ones say how the model was chosen and what it was tested on. Looking for AI/ML and software roles in India, in Japan, or remote.
+
+Email: sinhaarnav716@gmail.com
+Portfolio: https://arnav-sinha01.github.io/arnav-portfolio/
+GitHub: https://github.com/Arnav-Sinha01
+LinkedIn: https://www.linkedin.com/in/arnav-sinha01
+Based in: Ghaziabad, India
+Languages: English (C2), Hindi, Japanese (JLPT N3 taken Dec 2026, result pending)
+Focus: Document AI · LLM evaluation · applied ML · automation
+
+PROJECTS
+
+DocFlow (2026): Receipts and invoices in, checked records out. A person only looks at the ones that don't add up.
+  - 85% of totals right from phone photos, fine-tuned Qwen2.5-0.5B
+  - 67% for Qwen2.5-3B, a model six times the size
+  - 0.7 s per receipt, against 8.2 s for the 3B
+  - 111 automated tests, 95% line coverage
+  Stack: Python, FastAPI, PostgreSQL, RapidOCR, Ollama, LoRA (PEFT), MCP, Playwright, n8n, Docker
+  Code: https://github.com/Arnav-Sinha01/docflow · Live: https://arnav-sinha01.github.io/docflow/
+  Case study: https://arnav-sinha01.github.io/arnav-portfolio/work/docflow/
+
+SBA Loan Risk (2026): Will a small-business loan be charged off within three years? Predicted from what the lender knows on approval day, and tested on years the model never saw.
+  - 0.080 PR-AUC on the test years; a random ranking scores 0.025
+  - 33.1% of charge-offs fall in the riskiest tenth of loans
+  - 87,605 test loans from 2022–23, scored once
+  - 20 automated tests, including a browser-against-Python parity test
+  Stack: Python, DuckDB, SQL, pandas, scikit-learn, LightGBM, FastAPI, JavaScript, GitHub Actions
+  Code: https://github.com/Arnav-Sinha01/sba-loan-risk · Live: https://arnav-sinha01.github.io/sba-loan-risk/
+  Case study: https://arnav-sinha01.github.io/arnav-portfolio/work/sba/
+
+JLPT Crunch (2026): A study app for the Japanese Language Proficiency Test, from kana up to N3, that works without a network and keeps progress on the device.
+  - 3,454 words, from JLPT lists joined to JMdict
+  - 612 kanji with 1,689 stroke-order diagrams
+  - 11,336 example sentences from Tatoeba
+  - 153 unit tests, plus a browser smoke test before every deploy
+  Stack: React, TypeScript, Vite, IndexedDB (Dexie), Workbox, FSRS, zod, Vitest, Playwright
+  Code: https://github.com/Arnav-Sinha01/jlpt-crunch · Live: https://arnav-sinha01.github.io/jlpt-crunch/
+  Case study: https://arnav-sinha01.github.io/arnav-portfolio/work/jlpt/
+
+RuneScan (2026 · Persistent Systems mentorship): Draw a box over a manga page or a web novel, and the English appears in the same spot. Everything runs on a laptop GPU.
+  - 93.5% of translations pass every check with Qwen3-VL-2B
+  - 71.0% for Qwen2.5-VL-3B, at twice the latency
+  - 4 GB of VRAM, checked before any model is loaded
+  - 57 tests that run without a GPU
+  Stack: Python, Qwen-VL (GGUF), LM Studio, MangaOCR, EasyOCR, FastAPI, sacrebleu, Docker
+  Code: https://github.com/Arnav-Sinha01/runescan
+  Case study: https://arnav-sinha01.github.io/arnav-portfolio/work/runescan/
+
+MemoForge (2025 – 2026): Lecture notes in, flashcards and cited answers out, on a model that runs on your own machine.
+  - 100% of chunks give a valid pack with Qwen2.5-3B, up from 45%
+  - 6.0 s median per chunk, down from 31.5 s
+  - 94.6% of answers cite a passage that contains the answer
+  - 81 tests, 79% coverage
+  Stack: Python, Ollama, FastAPI, BM25, embeddings, PyMuPDF, pytest, Docker
+  Code: https://github.com/Arnav-Sinha01/MemoForger
+  Case study: https://arnav-sinha01.github.io/arnav-portfolio/work/memoforge/
+
+RTI Router (2025 – 2026): Sends Right to Information applications, written in Bengali or English, to the government authority that should answer them, and hands unsure ones to a person.
+  - 71.7% on hand-written Bengali, never trained on Bengali
+  - 5% for TF-IDF on the same queries, which is chance
+  - 58% of Bengali queries auto-routed, all of them correctly
+  - 34 tests, 89% coverage
+  Stack: Python, multilingual-e5, sentence-transformers, scikit-learn, FastAPI, Streamlit, Docker
+  Code: https://github.com/Arnav-Sinha01/Prompt-Based-Classification-of-RTI-Applications-in-Bengali-Language
+  Case study: https://arnav-sinha01.github.io/arnav-portfolio/work/rti/
+
+EXPERIENCE
+
+Persistent Systems, AI/ML Mentee, Industry Mentorship Program (Mar – Jul 2026 · Remote)
+  - Built RuneScan, an offline screen translator for Japanese, Korean and Chinese comics and novels that runs a 4-bit vision-language model inside 4 GB of VRAM.
+  - Added a VRAM pre-flight check that refuses a model with an itemised estimate instead of crashing halfway through loading.
+  - Chose the model with a three-layer eval: Qwen3-VL-2B passed 93.5% of checks against 71% for Qwen2.5-VL-3B, at twice the speed. Shipped as a FastAPI service with Docker and 57 tests in CI.
+
+S.R. Academy, Machine Learning Intern (Aug 2025)
+  - Built a question-prediction and student-performance model with Python and scikit-learn on 500+ records, with about 85% prediction accuracy.
+
+Medelan Life Sciences Pvt. Ltd., Web Development Intern (Jun – Jul 2025)
+  - Worked with the development team to rebuild 10+ pages of the company website with responsive HTML and CSS.
+
+SKILLS
+
+  - Python
+  - SQL (PostgreSQL, DuckDB)
+  - TypeScript, React
+  - JavaScript in the browser
+  - FastAPI services
+  - Docker
+  - CI with GitHub Actions
+  - LoRA fine-tuning
+  - Local LLMs (Ollama, LM Studio, GGUF)
+  - OCR and vision-language models
+  - LLM evaluation, LLM-as-judge
+  - RAG and retrieval (BM25, embeddings)
+  - Embeddings and multilingual NLP
+  - scikit-learn, LightGBM
+  - Calibration, held-out tests, bootstrap intervals
+  - Agents, tool calling, MCP
+  - RPA and workflow automation (Playwright, n8n)
+  - Offline web apps (PWA, IndexedDB)
+Also: Automation Anywhere A360 (certified), UiPath Studio, Blue Prism, C#, Unity, C++, Java, Streamlit, PyQt6, LangSmith, Git.
+
+CERTIFICATIONS
+
+  - Certified Essentials Automation Professional (A360), Automation Anywhere
+  - Cloud Computing, Elite, NPTEL, IIT Kharagpur
+  - EF SET English Certificate, C2 Proficient (74/100), EF SET
+  - Responsive Web Design, freeCodeCamp
+  - Blender Environment Artist: Create 3D Worlds, Udemy
+
+ACHIEVEMENTS
+
+  - 1167: AtCoder rating, 5 Kyu, top 9.4%
+  - 116: LeetCode problems solved, 38 Medium and 16 Hard
+  - 5★: HackerRank in Python and C++, 3★ in Java
+  - CTF: Encrypt Edge national CTF hackathon, GeeksforGeeks at LPU, Nov 2024
+
+EDUCATION
+
+  - Lovely Professional University, Phagwara: B.Tech, Computer Science and Engineering · CGPA 7.17, 2023 – 2027 (expected)
+  - Bharat Mata Saraswati Bal Mandir, Narela, Delhi: Class XII, 2023
+  - St. Thomas School, Indirapuram, Ghaziabad: Class X (CBSE) · 89.8%, 2021
+
+Updated 2026-12-27. PDF versions: https://arnav-sinha01.github.io/arnav-portfolio/assets/cv/Arnav_Sinha_CV_2027.pdf, https://arnav-sinha01.github.io/arnav-portfolio/assets/cv/Arnav_Sinha_CV_2027_Agentic_AI_Automation.pdf, https://arnav-sinha01.github.io/arnav-portfolio/assets/cv/Arnav_Sinha_CV_2027_Applied_ML_Data.pdf

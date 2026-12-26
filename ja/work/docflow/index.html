@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocFlow · Arnav Sinha</title>
+<meta name="description" content="OCRでレシートや請求書を読み、まずルールで項目を抽出し、失敗したときだけローカルLLMを使います。結果はすべて金額の計算で検証してから承認し、合わないものはレビュー画面に回します。">
+<link rel="canonical" href="https://arnav-sinha01.github.io/arnav-portfolio/ja/work/docflow/">
+<link rel="alternate" hreflang="en" href="https://arnav-sinha01.github.io/arnav-portfolio/work/docflow/">
+<link rel="alternate" hreflang="ja" href="https://arnav-sinha01.github.io/arnav-portfolio/ja/work/docflow/">
+<link rel="alternate" hreflang="x-default" href="https://arnav-sinha01.github.io/arnav-portfolio/work/docflow/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DocFlow · Arnav Sinha">
+<meta property="og:description" content="OCRでレシートや請求書を読み、まずルールで項目を抽出し、失敗したときだけローカルLLMを使います。結果はすべて金額の計算で検証してから承認し、合わないものはレビュー画面に回します。">
+<meta property="og:url" content="https://arnav-sinha01.github.io/arnav-portfolio/ja/work/docflow/">
+<meta property="og:image" content="https://arnav-sinha01.github.io/arnav-portfolio/assets/og-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css?v=865236bfbb">
+<script>try{var m=localStorage.getItem("theme");document.documentElement.dataset.theme=m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<script src="../../../assets/site.js?v=cd823a52fe" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "DocFlow", "description": "OCRでレシートや請求書を読み、まずルールで項目を抽出し、失敗したときだけローカルLLMを使います。結果はすべて金額の計算で検証してから承認し、合わないものはレビュー画面に回します。", "codeRepository": "https://github.com/Arnav-Sinha01/docflow", "author": {"@type": "Person", "name": "Arnav Sinha", "url": "https://arnav-sinha01.github.io/arnav-portfolio/"}, "inLanguage": "ja"}</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../../../ja/" aria-label="アルナブ・シンハ"><span class="mark" aria-hidden="true">AS</span><span class="brand-name">Arnav Sinha</span></a>
+    <nav class="nav" id="nav" aria-label="メイン"><a href="../../../ja/#work">プロジェクト</a><a href="../../../ja/#experience">経歴</a><a href="../../../ja/#skills">スキル</a><a href="../../../ja/#credentials">資格・実績</a><a href="../../../ja/#contact">連絡先</a></nav>
+    <div class="actions">
+      <a class="lang" href="../../../work/docflow/" hreflang="en" lang="en" title="Read this page in English">English</a>
+      <button class="icon-btn" id="theme" type="button" aria-label="ライト/ダークを切り替え"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z"/></svg></button>
+      <details class="pop cv-menu">
+        <summary class="btn btn-sm">履歴書<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="pop-body"><p class="pop-title">履歴書をダウンロード（PDF・1ページ）</p><a href="../../../assets/cv/Arnav_Sinha_CV_2027.pdf" class="cv-item" download><span class="cv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span><b>AI/ML・LLMエンジニア向け</b><small>標準版：文書AIとLLMのプロジェクトを先頭に</small></span></a><a href="../../../assets/cv/Arnav_Sinha_CV_2027_Agentic_AI_Automation.pdf" class="cv-item" download><span class="cv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span><b>AIエージェント・自動化向け</b><small>エージェント、MCP、RPA、n8nを先頭に</small></span></a><a href="../../../assets/cv/Arnav_Sinha_CV_2027_Applied_ML_Data.pdf" class="cv-item" download><span class="cv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span><b>機械学習・データ向け</b><small>信用リスクモデルと評価方法を先頭に</small></span></a><p class="pop-note">内容は同じで、職種に合わせて順番を変えています。 <a href="../../../resume.txt">テキスト版の履歴書（英語）</a></p></div>
+      </details>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="メニュー"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="case">
+  <div class="wrap">
+    <p class="crumb"><a href="../../../ja/#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>プロジェクト一覧</a></p>
+    <header class="case-head">
+      <p class="kicker">文書AI · ファインチューニング · エージェント · RPA <span>· 2026</span></p>
+      <h1>DocFlow</h1>
+      <p class="tagline">レシートや請求書を読み取り、検証済みのデータにします。計算が合わないものだけを人が確認します。</p>
+      <div class="links"><a href="https://arnav-sinha01.github.io/docflow/" class="btn btn-primary" rel="noopener">レビュー画面を開く<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a><a href="https://github.com/Arnav-Sinha01/docflow" class="btn btn-ghost" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 2.2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2.2Z"/></svg>コード</a><a href="https://github.com/Arnav-Sinha01/docflow/tree/main/finetune" class="btn btn-ghost" rel="noopener">ファインチューニングの詳細<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a></div>
+    </header>
+    <figure class="case-media"><img src="../../../assets/img/docflow-review.webp" width="1600" height="1000" alt="DocFlowのレビュー画面：レシートの写真と抽出した項目、検証結果" class="" decoding="async" fetchpriority="high" sizes="(max-width: 1120px) 100vw, 1080px"></figure>
+    <ul class="case-stats"><li><b>85%</b><span>スマホ写真からの合計金額の正解率（ファインチューニングしたQwen2.5-0.5B）</span></li><li><b>67%</b><span>6倍の大きさのQwen2.5-3Bの場合</span></li><li><b>0.7 s</b><span>1枚あたりの処理時間（3Bは8.2秒）</span></li><li><b>111</b><span>件の自動テスト（行カバレッジ95%）</span></li></ul>
+    <div class="case-body">
+      <section class="case-sec"><h2>課題</h2><div class="prose"><p>経費を扱う現場では、今もレシートの合計を手で入力したり、9を8と読み違えるOCRをそのまま信じたりしています。抽出のデモは簡単でも、信頼できるものにするのは難しい。誰も見ないまま承認された誤った合計は、人が直す1件よりも高くつきます。自分が確信を持てないときに、それが分かるパイプラインを作りたいと考えました。</p></div></section>
+      <section class="case-sec"><h2>作ったもの</h2><ol class="steps"><li><h3>読み取り</h3><p>PDFはテキスト層を使います。スキャンや写真はRapidOCRで読み、単語を行ごとにまとめ直します。</p></li><li><h3>安い方法から順に</h3><p>まず正規表現のルールで抽出し、結果が合わないときだけローカルモデルを呼びます。モデルはOllama経由で決まったスキーマのJSONを返します。</p></li><li><h3>検証</h3><p>品目・税・割引の合計が総額と一致し、総額が本文に印字されていること。通ればそのまま承認、通らなければ理由と一緒にレビュー待ちに回します。</p></li><li><h3>レビュー</h3><p>Web画面で原本と抽出結果を並べて表示し、承認・修正・却下ができます。操作はすべて監査ログに残ります。</p></li><li><h3>周辺の仕組み</h3><p>PostgreSQL上のFastAPIサービス、同じ操作を使うMCPサーバーとツール呼び出しエージェント、取引先ポータルから請求書を集めるPlaywrightのボット、署名付きWebhookを検証してSlackで知らせるn8nのワークフロー。</p></li></ol></section>
+      <section class="case-sec"><h2>評価の方法</h2><div class="prose"><p>データはCORD v2（インドネシアの店舗・飲食店の実際のレシート100枚、合計と品目のラベル付き）。ルール、プロンプト、学習の調整はすべて学習用と検証用のデータで行いました。学習前に、検証用・テスト用とほぼ同じ学習用レシート109枚を除き、691枚で学習しています。</p><p>モデルと標準設定は、テスト前に書き残したルールに従って検証データで選びました。ファインチューニング後のモデルのテスト評価は1回のみで、差には95%のブートストラップ区間を付けています。</p></div></section>
+      <section class="case-sec"><h2>結果</h2><figure class="chart"><figcaption>テスト写真100枚で合計金額を正しく読めた割合</figcaption><ul class="bars" style="--ref:95.00%"><li class="bar" tabindex="0" data-tip="ルールのみ: 66% · 1枚1ミリ秒未満"><span class="bar-label">ルールのみ</span><span class="bar-track"><span class="bar-area"><span class="bar-fill" style="--v:66.00%"></span></span><span class="bar-val">66%</span></span></li><li class="bar" tabindex="0" data-tip="Qwen2.5-3Bのみ: 67% · 1枚8.2秒（中央値）"><span class="bar-label">Qwen2.5-3Bのみ</span><span class="bar-track"><span class="bar-area"><span class="bar-fill" style="--v:67.00%"></span></span><span class="bar-val">67%</span></span></li><li class="bar" tabindex="0" data-tip="ルール→3B（標準）: 74% · 中央値5.5秒、55%を自動承認"><span class="bar-label">ルール→3B（標準）</span><span class="bar-track"><span class="bar-area"><span class="bar-fill" style="--v:74.00%"></span></span><span class="bar-val">74%</span></span></li><li class="bar" tabindex="0" data-tip="ルール→0.5B→3B: 82% · 72%を自動承認"><span class="bar-label">ルール→0.5B→3B</span><span class="bar-track"><span class="bar-area"><span class="bar-fill" style="--v:82.00%"></span></span><span class="bar-val">82%</span></span></li><li class="bar hi" tabindex="0" data-tip="ファインチューニングした0.5Bのみ: 85% · 中央値0.7秒、GPUメモリ0.8GB"><span class="bar-label">ファインチューニングした0.5Bのみ</span><span class="bar-track"><span class="bar-area"><span class="bar-fill" style="--v:85.00%"></span></span><span class="bar-val">85%</span></span></li></ul><p class="chart-note"><span class="ref-key"></span>5枚は合計のラベルがないため、最大は95%</p><details class="as-table"><summary>表で見る</summary><div class="table-scroll"><table><tr><th>項目</th><th>値</th><th>メモ</th></tr><tr><td>ルールのみ</td><td>66%</td><td>1枚1ミリ秒未満</td></tr><tr><td>Qwen2.5-3Bのみ</td><td>67%</td><td>1枚8.2秒（中央値）</td></tr><tr><td>ルール→3B（標準）</td><td>74%</td><td>中央値5.5秒、55%を自動承認</td></tr><tr><td>ルール→0.5B→3B</td><td>82%</td><td>72%を自動承認</td></tr><tr><td>ファインチューニングした0.5Bのみ</td><td>85%</td><td>中央値0.7秒、GPUメモリ0.8GB</td></tr></table></div></details></figure><div class="prose"><p>上の3Bは専用の長いプロンプトを使っています。ファインチューニングしたモデルと同じ短いプロンプトとスキーマでは61%で、差は24ポイントです（95%区間+15〜+33）。データセット付属のきれいなテキストでは95%なので、残りの誤りのほとんどはOCRによるものです。</p><p>カスケードに組み込むと自動承認が17件増えましたが、合計が誤ったまま承認されたものも1件増えました。テスト前に「この件数が増えない場合だけ標準設定を変える」と決めていたため、標準は変えず、設定で選べるようにしました。</p></div></section>
+      
+      <section class="case-sec"><h2>まだできないこと</h2><ul class="limits"><li>写真での誤りの多くはOCRが原因です（隣の行の結合、単語のくっつき）。次はレイアウトを理解するOCRや、写真を直接読む画像言語モデルを試します。</li><li>テストはインドネシアの店舗・飲食店のレシートのみです。複数ページの請求書や手書きにはレイアウトを扱えるモデルが必要です。</li><li>テーブルはORMで直接作成しています。本番運用にはマイグレーションが必要です。</li></ul></section>
+      <section class="case-sec"><h2>使用技術</h2><ul class="chips"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>RapidOCR</li><li>Ollama</li><li>LoRA (PEFT)</li><li>MCP</li><li>Playwright</li><li>n8n</li><li>Docker</li></ul></section>
+    </div>
+    <a class="next" href="../../../ja/work/sba/"><span class="kicker">次のプロジェクト</span><b>SBA Loan Risk</b><span>中小企業向け融資が3年以内に貸し倒れになるか。承認日に分かる情報だけで予測し、学習に使っていない年でテストしました。</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© 2026 Arnav Sinha. HTML、CSS、少しのJavaScriptだけで作り、1つのPythonファイルから生成しています。フレームワーク、アクセス解析、Cookieは使っていません。</p>
+    <p><a href="https://github.com/Arnav-Sinha01/arnav-portfolio" class="" rel="noopener">ソースコード</a> · <a href="../../../resume.txt">テキスト版の履歴書（英語）</a> · 更新 2026年12月27日 · <a href="../../../work/docflow/">English</a></p>
+  </div>
+</footer>
+</body>
+</html>

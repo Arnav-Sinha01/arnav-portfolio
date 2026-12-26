@@ -1,0 +1,50 @@
+{
+ "arnav": [
+  680,
+  850
+ ],
+ "cert-automation-anywhere": [
+  720,
+  556
+ ],
+ "cert-efset": [
+  720,
+  541
+ ],
+ "cert-freecodecamp": [
+  720,
+  483
+ ],
+ "cert-nptel-cloud": [
+  720,
+  518
+ ],
+ "cert-udemy-blender": [
+  720,
+  536
+ ],
+ "docflow-review": [
+  1600,
+  1000
+ ],
+ "jlpt-kanji": [
+  1360,
+  900
+ ],
+ "jlpt-lesson": [
+  1360,
+  900
+ ],
+ "jlpt-stats": [
+  1360,
+  900
+ ],
+ "jlpt-today": [
+  1360,
+  900
+ ],
+ "sba-demo": [
+  1600,
+  1000
+ ]
+}

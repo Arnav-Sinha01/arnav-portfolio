@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- The social preview card (1200 x 630). tools/images.py --shots renders it to assets/og.png and og-ja.png. -->
+<style>
+@font-face { font-family: "Geist"; src: url("../assets/fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("../assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; background: #f6f5f1; color: #15171b;
+  font-family: "Geist", "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif; position: relative; padding: 64px 72px; }
+body::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgb(21 23 27 / 14%) 1px, transparent 1.4px);
+  background-size: 24px 24px; -webkit-mask-image: radial-gradient(ellipse 70% 80% at 90% 0%, #000 20%, transparent 70%); }
+.top { display: flex; align-items: center; gap: 14px; font: 500 20px "Geist Mono", monospace; color: #555b65; position: relative; }
+.mark { width: 44px; height: 44px; border-radius: 12px; background: #c4361d; color: #fff; display: grid; place-items: center; font: 700 18px "Geist Mono", monospace; }
+h1 { font-size: 124px; font-weight: 660; letter-spacing: -0.058em; line-height: .9; margin: 52px 0 22px -4px; position: relative; }
+.lede { font-size: 32px; line-height: 1.3; letter-spacing: -0.015em; font-weight: 520; color: #2b2f36; max-width: 960px; position: relative; }
+.nums { position: absolute; left: 72px; right: 72px; bottom: 56px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; border-top: 1.5px solid #d6d2c8; padding-top: 22px; }
+.nums b { display: block; font-size: 46px; font-weight: 660; letter-spacing: -0.05em; line-height: 1; }
+.nums span { display: block; margin-top: 8px; font-size: 17px; line-height: 1.35; color: #555b65; }
+.nums div::before { content: ""; display: block; width: 22px; height: 3px; background: #c4361d; border-radius: 2px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="top"><span class="mark">AS</span><span>arnav-sinha01.github.io/arnav-portfolio</span></div>
+<h1>Arnav Sinha</h1>
+<p class="lede" id="lede">AI/ML engineer. Document AI, local LLMs, and the tests that show whether they work.</p>
+<div class="nums" id="nums">
+  <div><b>85%</b><span>receipt totals from photos, fine-tuned 0.5B</span></div>
+  <div><b>33%</b><span>of charge-offs in the riskiest tenth</span></div>
+  <div><b>93.5%</b><span>translations passing checks on 4 GB</span></div>
+  <div><b>71.7%</b><span>Bengali, trained only on English</span></div>
+</div>
+<script>
+if (new URLSearchParams(location.search).get("lang") === "ja") {
+  document.documentElement.lang = "ja";
+  document.getElementById("lede").textContent = "AI/MLエンジニア。文書AIとローカルLLMを作り、本当に機能するかをテストで確かめます。";
+  const ja = ["写真のレシート合計の正解率（0.5B）", "リスク上位10%に入った貸し倒れ", "4GB GPUで全チェック通過した翻訳", "英語だけで学習したベンガル語の正解率"];
+  document.querySelectorAll("#nums span").forEach((s, i) => (s.textContent = ja[i]));
+}
+</script>
+</body>
+</html>
