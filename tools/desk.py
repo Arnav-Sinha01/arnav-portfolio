@@ -69,7 +69,7 @@ def docflow(B, lang, here):
     record = "".join(
         f'<div style="--i:{i}" data-l="{key}"><dt>{B.t(d["names"][key], lang)}</dt><dd>{v}</dd></div>'
         for i, (_, key, v) in enumerate(d["fields"], 1))
-    head = B.t(d["receipt_head"], lang)
+    head = "</p><p class=\"c\">".join(B.t(x, lang) for x in d["receipt_head"])
     return f"""<section id="work" class="job doc" aria-labelledby="docflow-title"><div class="say"><h2 id="docflow-title">{p["name"]}</h2><p class="big">{B.t(p["tagline"], lang)}</p>
  <p>{B.t(d["say"], lang)}</p>{go(B, p, lang, here, C.UI["replay"])}{clip(B, "docflow", p, lang, here, d["clip"])}</div>
  <div class="bench" data-play><div class="receipt"><div class="rin"><p class="c">{head}</p><hr>

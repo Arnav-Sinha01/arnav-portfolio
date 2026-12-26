@@ -115,7 +115,7 @@
       glow.style.setProperty("--gx", e.clientX + "px");
       glow.style.setProperty("--gy", e.clientY + "px");
     }, { passive: true });
-    all(".photo, .print, .slip, .plot, .receipt, .case-media, .next").forEach((el) => {
+    all(".photo, .slip, .plot, .receipt, .case-media, .next").forEach((el) => {
       el.classList.add("lean");
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;

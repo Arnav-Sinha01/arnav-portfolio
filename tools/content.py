@@ -924,7 +924,7 @@ DESK = {
                  "ファインチューニングした0.5Bモデルは、スマホ写真100枚のうち<b>85枚</b>で合計金額を正しく読みます。6倍の"
                  "大きさのモデルは67枚です。"),
         "clip": L("The review screen, recorded.", "レビュー画面の録画。"),
-        "receipt_head": L("CORD-v2 TEST RECEIPT, AS THE OCR READ IT", "CORD-v2 テスト用レシート（OCRの読み取り）"),
+        "receipt_head": (L("CORD-v2 TEST RECEIPT", "CORD-v2 テスト用レシート"), L("as the OCR read it", "OCRの読み取り結果")),
         # Lines of cord-014 as RapidOCR read them, misreadings included ("Hushroom", "Chanonile").
         "items": [("1 Red Velvet Cheese Slc", "38,000"), ("1 Chicken Baked Rice", "55,000"), ("1 Fish n Chips", "65,000"),
                   ("1 Hushroom Soup", "35,000"), ("1 Chanonile", "25,000"), ("1 Iced Tea", "20,000")],

@@ -140,3 +140,14 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .say .print{animation:slidein linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
 .photo img{animation:none}}}
 @keyframes lift{from{translate:0 70px}to{translate:0 0}}@keyframes laydown{from{translate:0 90px;rotate:x 16deg;scale:.94}to{translate:0 0;rotate:x 0deg;scale:1}}@keyframes slidein{from{translate:-50px 40px}to{translate:0 0}}
+.sq{position:relative}.genko #trace{left:0;top:0}
+
+/* the same links, in the same order, on every project */
+[id]{scroll-margin-top:90px}.key{display:inline-flex;align-items:center;gap:9px}.key svg,.tech svg,.open svg{width:18px;height:18px;flex:none}.key .out{width:14px;height:14px;margin-left:-3px;opacity:.7}
+.key.line{background-color:#0000;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.key.line:hover{background-color:#fff;color:var(--ink)}
+.go,.cta{gap:10px}.go.piece{margin-top:14px;padding-top:0!important}.pair .tech{margin-top:auto}.pair .go:last-child{margin-top:0}
+.tech{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:9px 20px;font-size:16px}.tech li{display:inline-flex;align-items:center;gap:8px}
+.open{position:relative;display:block;overflow:hidden}.open span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;color:#fff;background:#0d362fcc;opacity:0;transition:opacity .25s}.open:hover span,.open:focus-visible span{opacity:1}
+.nums a{display:inline-block;margin-top:12px;font-weight:700}.here{display:inline-block;font-weight:700;font-size:15px;background:var(--y);padding:4px 9px;margin-bottom:16px}.genko #trace{top:auto}
+@media(max-width:560px){.go .key,.cta .key{flex:1 1 100%;justify-content:center}.go.piece .key{flex:0 1 auto}}
+.genko .sq #trace{left:2px;top:2px}.pop:not([open]) .pop-body{display:none}
