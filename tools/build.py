@@ -570,29 +570,8 @@ def files():
     return out
 
 
-DESK_SRC = Path("F:/mission-ml/tmp/desk")
-DESK_FILES = ["desk.css", "desk.js", "fonts/familjen-grotesk-latin-400-normal.woff2",
-              "fonts/familjen-grotesk-latin-700-normal.woff2", "fonts/sometype-mono-latin-500-normal.woff2",
-              "fonts/OFL-familjen-grotesk.txt", "fonts/OFL-sometype-mono.txt", "clips/docflow.mp4",
-              "clips/docflow-poster.webp", "clips/sba.mp4", "clips/sba-poster.webp", "clips/jlpt.mp4",
-              "clips/jlpt-poster.webp"]
-
-
-def copy_desk():
-    """desk.css, desk.js, fonts and clips are made in a working folder; copy them in when it's there."""
-    if not DESK_SRC.exists():
-        return
-    for name in DESK_FILES:
-        src, dst = DESK_SRC / name, ASSETS / name
-        if src.exists() and (not dst.exists() or src.read_bytes() != dst.read_bytes()):
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            dst.write_bytes(src.read_bytes())
-
-
 def main():
     check = "--check" in sys.argv
-    if not check:
-        copy_desk()
     stale = []
     pages = files()
     for name, text in pages.items():
