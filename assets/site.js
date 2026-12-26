@@ -1,16 +1,6 @@
-// The page works without this file: it adds the theme switch, the phone menu, closing the CV menu, copying the
-// email address, chart tooltips and the current-section highlight in the top bar.
+// The page works without this file: it adds the phone menu, closing the CV menu, copying the email address, chart
+// tooltips and the current-section highlight in the top bar. desk.js does the theme and the pieces on the home page.
 (() => {
-  const root = document.documentElement;
-
-  const theme = document.getElementById("theme");
-  const sync = () => theme && theme.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
-  sync();
-  theme?.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
-    sync();
-  });
 
   const menu = document.querySelector(".menu-btn");
   const nav = document.getElementById("nav");

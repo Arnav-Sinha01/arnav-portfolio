@@ -183,7 +183,7 @@ def figure(chart, lang, compact=False, rows=None, table=True):
 
 def head(lang, page, title, description, extra=""):
     other = "en" if lang == "ja" else "ja"
-    css, js = asset_hash("site.css"), asset_hash("site.js")
+    css, js, desk = asset_hash("desk.css"), asset_hash("site.js"), asset_hash("desk.js")
     root = rel(out_path(lang, page), "")
     og = "og-ja.png" if lang == "ja" else "og.png"
     return f"""<!doctype html>
@@ -207,14 +207,15 @@ def head(lang, page, title, description, extra=""):
 <meta property="og:locale" content="{'ja_JP' if lang == 'ja' else 'en_US'}">
 <meta property="og:locale:alternate" content="{'en_US' if lang == 'ja' else 'ja_JP'}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0f3d35" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1614" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
-<link rel="preload" href="{root}assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{root}assets/site.css?v={css}">
-<script>try{{var m=localStorage.getItem("theme");document.documentElement.dataset.theme=m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}}catch(e){{}}</script>
+<link rel="preload" href="{root}assets/fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{root}assets/desk.css?v={css}">
+<script>document.documentElement.classList.add("js");try{{var m=localStorage.getItem("theme");document.documentElement.dataset.theme=m||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}}catch(e){{}}</script>
 <script src="{root}assets/site.js?v={js}" defer></script>
+<script src="{root}assets/desk.js?v={desk}" defer></script>
 {extra}</head>
 <body>
 <a class="skip" href="#main">{t(C.UI["skip"], lang)}</a>
@@ -237,7 +238,7 @@ def topbar(lang, page):
     <nav class="nav" id="nav" aria-label="{'メイン' if lang == 'ja' else 'Main'}">{nav}</nav>
     <div class="actions">
       <a class="lang" href="{rel(here, out_path(other, page))}" hreflang="{other}" lang="{other}" title="{attr(t(C.UI['lang_switch_label'], lang))}">{t(C.UI["lang_switch"], lang)}</a>
-      <button class="icon-btn" id="theme" type="button" aria-label="{attr(t(C.UI['theme'], lang))}">{icon("sun")}{icon("moon")}</button>
+      <button id="lamp" type="button" aria-pressed="false">{t(C.DESK["lamp"], lang)}</button>
       <details class="pop cv-menu">
         <summary class="btn btn-sm">{t(C.UI["cv"], lang)}{icon("down")}</summary>
         <div class="pop-body"><p class="pop-title">{t(C.UI["cv_title"], lang)}</p>{cvs}<p class="pop-note">{t(C.UI["cv_note"], lang)} <a href="{rel(here, "resume.txt")}">{t(C.UI["cv_text"], lang)}</a></p></div>
@@ -515,6 +516,11 @@ def person_ld():
 
 
 def home(lang):
+    import desk  # noqa: PLC0415 (desk.py uses the helpers in this module)
+    return desk.home(lang, sys.modules[__name__])
+
+
+def home_v1(lang):
     page = ""
     top, _ = head(lang, page, t(C.META["title"], lang), t(C.META["description"], lang), person_ld())
     body = (topbar(lang, page) + '<main id="main">' + hero(lang, page) + proof(lang, page) + work(lang, page)
@@ -675,8 +681,29 @@ def files():
     return out
 
 
+DESK_SRC = Path("F:/mission-ml/tmp/desk")
+DESK_FILES = ["desk.css", "desk.js", "fonts/familjen-grotesk-latin-400-normal.woff2",
+              "fonts/familjen-grotesk-latin-700-normal.woff2", "fonts/sometype-mono-latin-500-normal.woff2",
+              "fonts/OFL-familjen-grotesk.txt", "fonts/OFL-sometype-mono.txt", "clips/docflow.mp4",
+              "clips/docflow-poster.webp", "clips/sba.mp4", "clips/sba-poster.webp", "clips/jlpt.mp4",
+              "clips/jlpt-poster.webp"]
+
+
+def copy_desk():
+    """desk.css, desk.js, fonts and clips are made in a working folder; copy them in when it's there."""
+    if not DESK_SRC.exists():
+        return
+    for name in DESK_FILES:
+        src, dst = DESK_SRC / name, ASSETS / name
+        if src.exists() and (not dst.exists() or src.read_bytes() != dst.read_bytes()):
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(src.read_bytes())
+
+
 def main():
     check = "--check" in sys.argv
+    if not check:
+        copy_desk()
     stale = []
     pages = files()
     for name, text in pages.items():
