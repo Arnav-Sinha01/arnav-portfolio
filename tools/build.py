@@ -36,7 +36,7 @@ def attr(text):
 
 
 def asset_hash(name):
-    return hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()[:10]
+    return hashlib.sha256((ASSETS / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:10]
 
 
 def updated(lang):
