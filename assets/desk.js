@@ -305,6 +305,131 @@
   const card = $(".flash");
   card?.addEventListener("click", () => card.setAttribute("aria-expanded", String(card.getAttribute("aria-expanded") !== "true")));
 
+  // a small game: a random map, and a character that finds its own way with A*
+  const world = $("#world"), score = $("#score");
+  if (world && score) {
+    const g = world.getContext("2d"), COLS = 20, ROWS = 13;
+    const key = (x, y) => y * COLS + x;
+    let map, coins, hero, path, seen, seenAt, got, size, busy = false;
+    const open = (x, y) => x >= 0 && y >= 0 && x < COLS && y < ROWS && map[key(x, y)] === 0;
+    const near = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    const reach = (sx, sy) => {
+      const found = new Set([key(sx, sy)]), todo = [[sx, sy]];
+      while (todo.length) {
+        const [x, y] = todo.pop();
+        for (const [a, b] of near) if (open(x + a, y + b) && !found.has(key(x + a, y + b))) { found.add(key(x + a, y + b)); todo.push([x + a, y + b]); }
+      }
+      return found;
+    };
+    const generate = () => {
+      let land;
+      do { // 1 is water, 2 is a tree: random noise, smoothed until it forms lakes
+        map = Array.from({ length: COLS * ROWS }, () => (Math.random() < 0.4 ? 1 : 0));
+        for (let n = 0; n < 3; n++) map = map.map((_, i) => {
+          const x = i % COLS, y = (i / COLS) | 0;
+          let wet = 0;
+          for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) if (map[key(x + a, y + b)] === 1 && x + a >= 0 && x + a < COLS) wet++;
+          return wet > 4 ? 1 : 0;
+        });
+        map = map.map((v) => (v === 0 && Math.random() < 0.13 ? 2 : v));
+        map[key(2, 6)] = 0;
+        land = [...reach(2, 6)];
+      } while (land.length < 120);
+      coins = new Set();
+      while (coins.size < 5) { const i = land[(Math.random() * land.length) | 0]; if (i !== key(2, 6)) coins.add(i); }
+      hero = { x: 2, y: 6 }; path = []; seen = []; seenAt = 0; got = 0;
+      say("go");
+    };
+    const say = (what) => { score.textContent = fill(score.dataset[what], { c: got }); };
+    const find = (sx, sy, tx, ty) => {
+      const guess = (x, y) => Math.abs(x - tx) + Math.abs(y - ty);
+      const todo = [{ x: sx, y: sy, g: 0, f: guess(sx, sy) }], cost = new Map([[key(sx, sy), 0]]), from = new Map(), order = [];
+      while (todo.length) {
+        todo.sort((a, b) => a.f - b.f || b.g - a.g);
+        const now = todo.shift();
+        order.push(key(now.x, now.y));
+        if (now.x === tx && now.y === ty) {
+          const steps = [];
+          for (let k = key(tx, ty); k !== key(sx, sy); k = from.get(k)) steps.unshift([k % COLS, (k / COLS) | 0]);
+          return [steps, order];
+        }
+        for (const [a, b] of near) {
+          const x = now.x + a, y = now.y + b, k = key(x, y), c = now.g + 1;
+          if (open(x, y) && c < (cost.get(k) ?? Infinity)) { cost.set(k, c); from.set(k, key(now.x, now.y)); todo.push({ x, y, g: c, f: c + guess(x, y) }); }
+        }
+      }
+      return [null, order];
+    };
+    const box = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x * size, y * size, w * size, h * size); };
+    const paint = (now) => {
+      for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+        const v = map[key(x, y)];
+        box(x, y, 1.02, 1.02, v === 1 ? "#4f8f9d" : (x + y) % 2 ? "#a9c48a" : "#a3bf84");
+        if (v === 1 && (x * 7 + y * 3) % 5 === 0) box(x + 0.2, y + 0.45, 0.5, 0.08, "#83b7c1");
+        if (v === 2) { box(x + 0.42, y + 0.6, 0.18, 0.35, "#6b4b33"); box(x + 0.14, y + 0.22, 0.74, 0.45, "#2f6b48"); box(x + 0.28, y + 0.06, 0.46, 0.3, "#3b8058"); }
+      }
+      const shown = calm ? 0 : Math.min(seen.length, (now - seenAt) / 6);
+      const fade = Math.max(0, 1 - (now - seenAt) / 1400);
+      g.globalAlpha = 0.4 * fade;
+      for (let i = 0; i < shown; i++) box((seen[i] % COLS) + 0.12, ((seen[i] / COLS) | 0) + 0.12, 0.76, 0.76, "#f1d36b");
+      g.globalAlpha = 1;
+      for (const [x, y] of path) box(x + 0.4, y + 0.4, 0.2, 0.2, "#fafbf9");
+      for (const i of coins) { box((i % COLS) + 0.3, ((i / COLS) | 0) + 0.26, 0.4, 0.48, "#8a6510"); box((i % COLS) + 0.34, ((i / COLS) | 0) + 0.3, 0.32, 0.4, "#ffd54a"); }
+      const hop = path.length ? Math.abs(Math.sin(now / 70)) * 0.08 : 0, x = hero.x, y = hero.y - hop;
+      box(x + 0.22, hero.y + 0.86, 0.56, 0.1, "#0003");
+      box(x + 0.28, y + 0.46, 0.44, 0.36, "#d92b1c"); box(x + 0.3, y + 0.14, 0.4, 0.34, "#f0c8a0"); box(x + 0.26, y + 0.06, 0.48, 0.16, "#16211e");
+      box(x + 0.38, y + 0.3, 0.06, 0.08, "#16211e"); box(x + 0.56, y + 0.3, 0.06, 0.08, "#16211e"); box(x + 0.3, y + 0.8, 0.14, 0.14, "#16211e"); box(x + 0.56, y + 0.8, 0.14, 0.14, "#16211e");
+    };
+    let last = 0;
+    const step = (now) => {
+      let left = calm ? Infinity : Math.min(50, now - last) * 0.0085;
+      last = now;
+      while (path.length && left > 0) {
+        const [tx, ty] = path[0], d = Math.abs(tx - hero.x) + Math.abs(ty - hero.y);
+        if (d > left) { hero.x += Math.sign(tx - hero.x) * left; hero.y += Math.sign(ty - hero.y) * left; break; }
+        hero.x = tx; hero.y = ty; left -= d; path.shift();
+        if (coins.delete(key(tx, ty))) { got++; say(got === 5 ? "win" : "go"); }
+      }
+      paint(now);
+      busy = path.length > 0 || (!calm && now - seenAt < 1400);
+      if (busy) requestAnimationFrame(step);
+    };
+    const wake = () => { if (!busy) { busy = true; last = performance.now(); requestAnimationFrame(step); } };
+    const walk = (x, y) => {
+      const sx = Math.round(hero.x), sy = Math.round(hero.y);
+      const [steps, order] = open(x, y) ? find(sx, sy, x, y) : [null, []];
+      if (!steps) { say("no"); return; }
+      hero.x = path.length ? hero.x : sx; hero.y = path.length ? hero.y : sy;
+      path = [[sx, sy], ...steps]; seen = order; seenAt = performance.now();
+      say(got === 5 ? "win" : "go");
+      wake();
+    };
+    const fit = () => {
+      const d = Math.min(2, devicePixelRatio || 1);
+      size = world.clientWidth / COLS;
+      world.width = world.clientWidth * d; world.height = size * ROWS * d;
+      g.setTransform(d, 0, 0, d, 0, 0);
+      paint(performance.now());
+    };
+    generate();
+    fit();
+    addEventListener("resize", fit);
+    world.addEventListener("click", (e) => walk(Math.floor(e.offsetX / size), Math.floor(e.offsetY / size)));
+    world.addEventListener("keydown", (e) => {
+      const go = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
+      if (!go) return;
+      e.preventDefault();
+      const x = Math.round(hero.x) + go[0], y = Math.round(hero.y) + go[1];
+      if (!path.length && open(x, y)) walk(x, y);
+    });
+    $("#newmap").addEventListener("click", () => { generate(); paint(performance.now()); });
+    // when it first comes into view, walk to the nearest coin so people see what it does
+    if (!calm) onSight(world, () => {
+      const best = [...coins].map((i) => [i, find(2, 6, i % COLS, (i / COLS) | 0)[0].length]).sort((a, b) => a[1] - b[1])[0][0];
+      if (!path.length && got === 0) walk(best % COLS, (best / COLS) | 0);
+    }, 0.5);
+  }
+
   // clips play while they are on screen, unless the visitor paused them or asked for less motion or data
   all(".print").forEach((box) => {
     const video = $("video", box), b = document.createElement("button");

@@ -24,6 +24,15 @@ LOGO_FILES = {"Python": "python", "FastAPI": "fastapi", "PostgreSQL": "postgresq
               "TypeScript": "typescript", "Vite": "vite"}
 
 
+GAME_ICONS = {"unity": "M12 2 21 7v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12 3 7",
+              "csharp": "M9 4 7 20M17 4l-2 16M4 9h16M3 15h16", "worlds": "M4 19 10 5l4 9 3-5 3 10"}
+
+
+def stroke_icon(d):
+    return (f'<svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>')
+
+
 def logo(name):
     d = re.search(r' d="([^"]+)"', (TOOLS / "logos" / f"{LOGO_FILES[name]}.svg").read_text(encoding="utf-8")).group(1)
     return f'<svg class="icon fill" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="{d}"/></svg>'
@@ -61,8 +70,8 @@ def clip(B, name, p, lang, here, caption):
             f'<figcaption>{B.t(caption, lang)}</figcaption></figure>')
 
 
-def here_label(lang):
-    return f'<p class="here">{C.DESK["here"][lang]}</p>'
+def here_label(lang, label=None):
+    return f'<p class="here">{(label or C.DESK["here"])[lang]}</p>'
 
 
 def hero(B, lang, here):
@@ -74,7 +83,7 @@ def hero(B, lang, here):
            f'<a class="key line" href="{C.GITHUB}"{NEW_TAB}>{B.icon("github")}GitHub</a>'
            f'<a class="key line" href="{C.LINKEDIN}"{NEW_TAB}>{B.icon("linkedin")}LinkedIn</a>')
     return f"""<section class="hero"><h1 lang="en">Arnav Sinha</h1>
- <div class="paper card-note">{yomi}<p class="lede">{B.t(C.HERO["lede"], lang)}</p><p>{B.t(D["sub"], lang)}</p><p class="cta">{cta}</p></div>
+ <div class="paper card-note">{yomi}<p class="lede">{B.t(D["lede"], lang)}</p><p>{B.t(D["sub"], lang)}</p><p class="cta">{cta}</p></div>
  <figure class="photo">{photo}</figure></section>
 """
 
@@ -85,8 +94,7 @@ def nums(B, lang):
     items = "".join(
         f'<li class="{tone[i]}"><b>{proof[slug]["value"]}</b>{B.t(label, lang)}<a href="#{slug}">{B.PROJECTS[slug]["name"]}</a></li>'
         for i, (slug, label) in enumerate(D["nums"]))
-    note = B.t(C.PROOF_NOTE, lang).replace("{tests}", str(B.tests_total()))
-    return f'<ul class="nums">{items}</ul>\n<p class="nums-note">{note}</p>\n'
+    return f'<ul class="nums">{items}</ul>\n'
 
 
 def docflow(B, lang, here):
@@ -101,7 +109,7 @@ def docflow(B, lang, here):
         f'<div style="--i:{i}" data-l="{key}"><dt>{B.t(d["names"][key], lang)}</dt><dd>{v}</dd></div>'
         for i, (_, key, v) in enumerate(d["fields"], 1))
     head = '</p><p class="c">'.join(B.t(x, lang) for x in d["receipt_head"])
-    return f"""<section id="work" class="job doc" aria-labelledby="docflow"><div class="say"><h2 id="docflow">{p["name"]}</h2><p class="big">{B.t(p["tagline"], lang)}</p>
+    return f"""<section id="work" class="job doc" aria-labelledby="docflow"><div class="say"><h2 id="docflow">{p["name"]}</h2><p class="big">{B.t(d["big"], lang)}</p>
  <p>{B.t(d["say"], lang)}</p>{tech(p)}{links(B, p, lang, here)}{clip(B, "docflow", p, lang, here, d["clip"])}</div>
  <div class="bench" data-play><div class="receipt"><div class="rin"><p class="c">{head}</p><hr>
  {items}<hr>
@@ -120,7 +128,7 @@ def sba(B, lang, here):
     th1, th2 = (B.t(x, lang) for x in d["th"])
     label = B.t(d["label"], lang).replace("{out}", '<output id="n">1</output>')
     res = B.t(d["res"], lang)
-    return f"""<section class="job sba" aria-labelledby="sba"><div class="say"><h2 id="sba">{p["name"]}</h2><p class="big">{B.t(d["big"], lang)}</p>{tech(p)}{links(B, p, lang, here)}{clip(B, "sba", p, lang, here, d["clip"])}</div>
+    return f"""<section class="job sba" aria-labelledby="sba"><div class="say"><h2 id="sba">{p["name"]}</h2><p class="big">{B.t(d["big"], lang)}</p><p>{B.t(d["say"], lang)}</p>{tech(p)}{links(B, p, lang, here)}{clip(B, "sba", p, lang, here, d["clip"])}</div>
  <figure class="paper loans">{here_label(lang)}<canvas id="dots" data-rates="{",".join(f"{r:g}" for r in rates)}" data-tell="{esc(B.t(d["tell"], lang))}" role="img" aria-label="{esc(B.t(d["aria"], lang).replace("{list}", per100))}"></canvas>
  <p id="tell" aria-live="polite">{B.t(d["tell0"], lang)}</p><details class="tbl"><summary>{B.t(d["table"], lang)}</summary><table><tr><th>{th1}</th><th>{th2}</th></tr>{rows}</table></details><label for="cut">{label}</label><input id="cut" data-res="{esc(res)}" type="range" min="0" max="9" value="1"><p class="big" id="res">{res.replace("{a}", str(a)).replace("{n}", "10")}</p>
  <figcaption>{B.t(d["cap"], lang)}</figcaption></figure></section>
@@ -138,9 +146,19 @@ def jlpt(B, lang, here):
 """
 
 
+def game(B, lang):
+    """The RPG has no public code, demo or case page yet, so this section has no link row; the map is a sample."""
+    d = D["game"]
+    techs = "".join(f"<li>{stroke_icon(GAME_ICONS[k])}{B.t(label, lang)}</li>" for k, label in d["tech"])
+    data = " ".join(f'data-{k}="{esc(B.t(d[k], lang))}"' for k in ("go", "win", "no"))
+    return f"""<section class="job game" aria-labelledby="game"><div class="say"><h2 id="game">{B.t(d["title"], lang)}</h2><p class="big">{B.t(d["big"], lang)}</p><p>{B.t(d["say"], lang)}</p><ul class="tech">{techs}</ul></div>
+ <figure class="paper world">{here_label(lang, d["here"])}<canvas id="world" tabindex="0" role="img" aria-label="{esc(B.t(d["aria"], lang))}"></canvas><p id="score" aria-live="polite" {data}>{B.t(d["start"], lang)}</p><div class="tools"><button type="button" id="newmap">{B.t(d["new"], lang)}</button></div><figcaption>{B.t(d["cap"], lang)}</figcaption></figure></section>
+"""
+
+
 def runescan(B, lang, here):
     p, d = B.PROJECTS["runescan"], D["runescan"]
-    return f"""<section class="job rune" aria-labelledby="runescan"><div class="say"><h2 id="runescan">{p["name"]}</h2><p class="big">{B.t(p["tagline"], lang)}</p><p>{B.t(d["say"], lang)}</p>{tech(p)}{links(B, p, lang, here)}</div>
+    return f"""<section class="job rune" aria-labelledby="runescan"><div class="say"><h2 id="runescan">{p["name"]}</h2><p class="big">{B.t(d["big"], lang)}</p><p>{B.t(d["say"], lang)}</p>{tech(p)}{links(B, p, lang, here)}</div>
  <div class="paper plot">{B.figure(p["chart"], lang, compact=True, rows=B.MINI["runescan"], table=False)}</div></section>
 """
 
@@ -159,14 +177,22 @@ def pair(B, lang, here):
 """
 
 
+def with_me(B, lang):
+    d = D["with"]
+    traits = "".join(f"<div><h3>{B.t(h, lang)}</h3><p>{B.t(x, lang).replace('{tests}', str(B.tests_total()))}</p></div>"
+                     for h, x in d["traits"])
+    return (f'<section class="with" id="about" aria-labelledby="about-title"><h2 id="about-title">{B.t(d["title"], lang)}</h2>'
+            f'<div class="traits">{traits}</div><p class="with-note">{B.t(d["note"], lang)}</p></section>\n')
+
+
 def home(lang, B):
     page = ""
     here = B.out_path(lang, page)
     top, _ = B.head(lang, page, B.t(C.META["title"], lang), B.t(C.META["description"], lang), B.person_ld())
     more = f'<section class="sec wrap" id="more" aria-label="{esc(B.t(C.SECTIONS["more"][0], lang))}">{B.more_work(lang)}</section>\n'
     body = (B.topbar(lang, page) + '<main id="main">\n' + hero(B, lang, here) + nums(B, lang) + docflow(B, lang, here)
-            + sba(B, lang, here) + jlpt(B, lang, here) + runescan(B, lang, here) + pair(B, lang, here) + more
-            + B.about(lang) + B.experience(lang, page) + B.skills(lang, page) + B.credentials(lang, page)
+            + sba(B, lang, here) + jlpt(B, lang, here) + game(B, lang) + runescan(B, lang, here) + pair(B, lang, here)
+            + more + with_me(B, lang) + B.experience(lang, page) + B.skills(lang, page) + B.credentials(lang, page)
             + B.education(lang) + B.contact(lang) + "</main>\n")
     credits = f'<p class="credits">{B.t(D["credits"], lang)}</p>'
     foot = B.footer(lang, page).replace("  </div>\n</footer>", f"    {credits}\n  </div>\n</footer>", 1)

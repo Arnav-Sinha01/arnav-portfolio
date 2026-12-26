@@ -136,7 +136,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .env i{transition:.45s var(--e) calc(var(--i)*14ms)}.env.new i.b{transform:rotateY(180deg)}
 @supports(animation-timeline:view()){
 .job h2,.pair h2,.sheet h2,.end h2{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
-.loans,.genko,.rune .plot,.pair .plot,.sheet,.case-sec .chart{animation:laydown linear both;animation-timeline:view();animation-range:entry 0% cover 28%;transform-origin:50% 100%}
+.loans,.genko,.world,.rune .plot,.pair .plot,.sheet,.case-sec .chart{animation:laydown linear both;animation-timeline:view();animation-range:entry 0% cover 28%;transform-origin:50% 100%}
 .say .print{animation:slidein linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
 .photo img{animation:none}}}
 @keyframes lift{from{translate:0 70px}to{translate:0 0}}@keyframes laydown{from{translate:0 90px;rotate:x 16deg;scale:.94}to{translate:0 0;rotate:x 0deg;scale:1}}@keyframes slidein{from{translate:-50px 40px}to{translate:0 0}}
@@ -171,3 +171,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .table-scroll{position:relative}.certs{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}@media(max-width:560px){.certs{grid-template-columns:1fr}}
 @media(max-width:860px){.top #lamp{font-size:0;width:38px;height:38px;padding:0;display:inline-grid;place-items:center;flex:none}.top #lamp svg{display:none}#lamp::before{content:"";width:17px;height:17px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,#0000 50%)}.actions{gap:5px}}
 @media(max-width:380px){.top{padding-inline:12px}.top .btn-sm,.top .icon-btn{padding:9px 8px}.me,.brand{font-size:16px}}
+.nums+p{margin-top:18px;font-size:16.5px}:lang(ja){word-break:auto-phrase;line-break:strict}:lang(ja) .lede{letter-spacing:0;line-height:1.4;margin-top:6px}
+
+.world{padding:28px}#world{display:block;width:100%;aspect-ratio:20/13;cursor:pointer;image-rendering:pixelated}#score{font-weight:700;margin-top:14px;min-height:1.5em}.world .tools{margin-top:12px}.world figcaption{font-size:15px;color:var(--soft);margin-top:14px}
+.with{padding:70px 0 40px}.traits{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;margin-top:36px}.traits>div{border-top:2px solid var(--y);padding-top:18px}.traits h3{font-size:26px;letter-spacing:-.03em;line-height:1.15;margin-bottom:8px}.traits p{max-width:48ch}
+@media(max-width:860px){.traits{grid-template-columns:1fr;gap:28px}.world{padding:18px}}

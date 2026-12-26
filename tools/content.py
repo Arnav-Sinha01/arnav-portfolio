@@ -41,19 +41,19 @@ META = {
 
 UI = {
     "skip": L("Skip to content", "本文へ移動"),
-    "nav_work": L("Work", "プロジェクト"),
+    "nav_work": L("Projects", "プロジェクト"),
+    "nav_game": L("Games", "ゲーム"),
+    "nav_about": L("About me", "自己紹介"),
     "nav_experience": L("Experience", "経歴"),
-    "nav_skills": L("Skills", "スキル"),
-    "nav_credentials": L("Credentials", "資格・実績"),
     "nav_contact": L("Contact", "連絡先"),
     "lang_switch": L("日本語", "English"),
-    "lang_switch_label": L("この ページを日本語で読む", "Read this page in English"),
+    "lang_switch_label": L("このページを日本語で読む", "Read this page in English"),
     "theme": L("Switch between light and dark", "ライト/ダークを切り替え"),
     "menu": L("Menu", "メニュー"),
-    "cv": L("CV", "履歴書"),
-    "cv_title": L("Download a CV (PDF, one page)", "履歴書をダウンロード（PDF・1ページ）"),
+    "cv": L("CV", "英文CV"),
+    "cv_title": L("Download a CV (PDF, one page)", "英文CVをダウンロード（PDF・1ページ）"),
     "cv_note": L("Same facts in each; the order changes with the role.", "内容は同じで、職種に合わせて順番を変えています。"),
-    "cv_text": L("Plain-text CV", "テキスト版の履歴書（英語）"),
+    "cv_text": L("Plain-text CV", "英文CV（テキスト版）"),
     "live": L("Try it live", "デモを試す"),
     "replay": L("Open the review screen", "レビュー画面を開く"),
     "code": L("Code", "コード"),
@@ -117,7 +117,7 @@ PROOF = [
         "value": "93.5%",
         "label": L("of translations pass every check with a 2B vision model on a 4 GB GPU, against 71% for a 3B model, "
                    "at twice the speed.",
-                   "4GBのGPUで動く2Bの画像言語モデルで、翻訳の93.5%がすべてのチェックを通過しました。3Bモデルは71%で、"
+                   "4GBのGPUで動く2Bの視覚言語モデル（VLM）で、翻訳の93.5%がすべてのチェックを通過しました。3Bモデルは71%で、"
                    "速度は2倍です。"),
         "project": "runescan",
         "href": f"{GITHUB}/runescan#choosing-the-model",
@@ -133,52 +133,20 @@ PROOF = [
     },
 ]
 
-PROOF_NOTE = L(
-    "{tests} automated tests across these six projects, run by GitHub Actions on every push. Each number links to the "
-    "write-up that reports it.",
-    "6つのプロジェクトで合計{tests}件の自動テストがあり、GitHub Actionsでプッシュのたびに実行しています。各数値は出典の"
-    "説明にリンクしています。",
-)
-
 SECTIONS = {
     "work": (L("Selected work", "主なプロジェクト"),
              L("{work_lede}", "{work_lede}")),
     "more": (L("Also", "その他"), None),
-    "about": (L("How I work", "仕事の進め方"), None),
     "experience": (L("Experience", "経歴"), None),
     "skills": (L("Skills, and where I used them", "スキルと使用したプロジェクト"),
                L("A dot means the skill is used in that project's code, so you can check it there.",
                  "点は、そのプロジェクトのコードで使っていることを示します。実際のコードで確認できます。")),
     "credentials": (L("Certifications and achievements", "資格・実績"), None),
     "education": (L("Education", "学歴"), None),
-    "contact": (L("Contact", "連絡先"),
-                L("Email is the quickest way to reach me. I reply within a day.",
-                  "メールが一番早く届きます。1日以内に返信します。")),
+    "contact": (L("Let's talk", "お気軽にご連絡ください"),
+                L("Have a role, a question, or a pile of receipts? Email is the quickest way to reach me.",
+                  "募集中のポジションでも、ご質問でも、山積みのレシートでも。メールが一番早く届きます。")),
 }
-
-ABOUT = [
-    L("I like knowing whether something works before I say it does. So before a test set is scored I write down how "
-      "the model will be chosen, and if a test set gets used more than once, the write-up says so. Before trusting a "
-      "score I look for leaks: a loan field "
-      "that is only filled in after the loan fails, template queries that contain their own label, receipts that "
-      "appear in both the training and the test split. All three happened in these projects, and each changed the "
-      "result.",
-      "「動く」と言う前に、本当に動くかを確かめたいと考えています。そのため、テストデータで評価する前にモデルの選び方を書き残し、"
-      "同じテストデータを2回以上使った場合はそのことを明記します。スコアを信じる前に、リーク（答えの混入）がないかも調べます。貸し倒れの後に記入される融資の項目、"
-      "ラベル名をそのまま含むテンプレート文、学習用とテスト用の両方に入っているレシート。この3つはどれも実際に見つかり、結果が"
-      "変わりました。"),
-    L("Then I ship it the way it would be used: a service with an API, tests in CI, a Docker image where it makes "
-      "sense, and a list of what it can't do yet. I'm comfortable with Python, SQL and TypeScript, small models on "
-      "small GPUs, and RPA tools (I hold the Automation Anywhere Essentials certification).",
-      "そのうえで、実際に使われる形で仕上げます。APIを持つサービス、CIでのテスト、必要ならDockerイメージ、そしてまだできないことの"
-      "一覧です。Python、SQL、TypeScript、小さなGPUで動く小型モデル、RPAツール（Automation Anywhere Essentials認定）を"
-      "扱えます。"),
-    L("Outside coursework I've built an original top-down RPG in Unity, about 120,000 lines of C#, and I study "
-      "Japanese; I took JLPT N3 in December 2026. I also volunteered with a registered NGO, handing out food and "
-      "clothes and helping with welfare surveys.",
-      "授業以外では、Unityでオリジナルの見下ろし型RPG（C#で約12万行）を作っています。日本語も勉強しており、2026年12月に"
-      "JLPT N3を受験しました。登録NGOのボランティアとして、食料や衣類の配布、福祉調査の手伝いもしました。"),
-]
 
 EXPERIENCE = [
     {
@@ -233,7 +201,7 @@ SKILLS = [
     (L("CI with GitHub Actions", "GitHub ActionsのCI"), "docflow sba runescan jlpt memoforge rti"),
     (L("LoRA fine-tuning", "LoRAによるファインチューニング"), "docflow"),
     (L("Local LLMs (Ollama, LM Studio, GGUF)", "ローカルLLM（Ollama・LM Studio・GGUF）"), "docflow runescan memoforge"),
-    (L("OCR and vision-language models", "OCR・画像言語モデル"), "docflow runescan memoforge"),
+    (L("OCR and vision-language models", "OCR・視覚言語モデル（VLM）"), "docflow runescan memoforge"),
     (L("LLM evaluation, LLM-as-judge", "LLMの評価・LLM-as-judge"), "docflow runescan memoforge"),
     (L("RAG and retrieval (BM25, embeddings)", "RAG・検索（BM25・埋め込み）"), "memoforge"),
     (L("Embeddings and multilingual NLP", "埋め込み・多言語NLP"), "memoforge rti"),
@@ -353,13 +321,6 @@ MORE_WORK = [
                   "32ターンの会話テストで評価し、同じ返答の繰り返しを32回中23回から9回に減らしました。Python（asyncio）、"
                   "SQLite FTS5、Ollama、Tailscale経由のPWA。"),
     },
-    {
-        "name": L("An original top-down RPG", "オリジナルの見下ろし型RPG"),
-        "what": L("About 120,000 lines of C# in Unity, for Windows and Android: procedural worlds, A* pathfinding, an "
-                  "audio synthesiser written from scratch, and bots that playtest it automatically.",
-                  "UnityとC#で約12万行（Windows・Android）。手続き型のワールド生成、A*経路探索、一から書いた音声シンセサイザー、"
-                  "自動でテストプレイするボット。"),
-    },
 ]
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -465,7 +426,7 @@ PROJECTS = [
             L("Most errors on photos come from OCR, which merges neighbouring rows and glues tokens together. A "
               "layout-aware OCR, or a vision model reading the photo directly, is what I'd try next.",
               "写真での誤りの多くはOCRが原因です（隣の行の結合、単語のくっつき）。次はレイアウトを理解するOCRや、写真を直接読む"
-              "画像言語モデルを試します。"),
+              "視覚言語モデルを試します。"),
             L("Tested only on Indonesian shop and restaurant receipts. Multi-page invoices and handwriting would need "
               "layout-aware models.",
               "テストはインドネシアの店舗・飲食店のレシートのみです。複数ページの請求書や手書きにはレイアウトを扱えるモデルが"
@@ -626,7 +587,7 @@ PROJECTS = [
              L("Progress lives in IndexedDB and a service worker caches the app. Optional sync goes through a private "
                "GitHub Gist with pure merge functions: the newest edit wins and deletions are kept as tombstones.",
                "記録はIndexedDBに保存し、Service Workerがアプリをキャッシュします。同期は任意で、非公開のGitHub Gistを使います。"
-               "マージ処理は純粋関数で、新しい編集を優先し、削除は墓標（tombstone）として残します。")),
+               "マージ処理は純粋関数で、新しい編集を優先し、削除は削除マーカー（tombstone）として残します。")),
             (L("Exam practice", "試験対策"),
              L("Timed mock tests laid out like the real sections, conjugation drills, a notebook of mistakes, and a game "
                "layer with streaks and quests.",
@@ -650,14 +611,14 @@ PROJECTS = [
     {
         "slug": "runescan",
         "name": "RuneScan",
-        "kicker": L("Vision-language models · evals · 4 GB GPU", "画像言語モデル · 評価 · 4GB GPU"),
+        "kicker": L("Vision-language models · evals · 4 GB GPU", "視覚言語モデル · 評価 · 4GB GPU"),
         "year": L("2026 · Persistent Systems mentorship", "2026年 · Persistent Systemsメンターシップ"),
         "tagline": L("Draw a box over a manga page or a web novel, and the English appears in the same spot. Everything "
                      "runs on a laptop GPU.",
                      "漫画やWeb小説の上に枠を描くと、同じ場所に英訳が表示されます。すべてノートPCのGPUで動きます。"),
         "summary": L("An offline translator for Japanese, Korean and Chinese comics and novels: OCR, then a 4-bit "
                      "vision-language model inside 4 GB of VRAM. A three-layer evaluation picked the model.",
-                     "日中韓の漫画・小説のオフライン翻訳ツール。OCRの後、4GBのVRAMに収まる4ビットの画像言語モデルで翻訳します。"
+                     "日中韓の漫画・小説のオフライン翻訳ツール。OCRの後、4GBのVRAMに収まる4ビットの視覚言語モデル（VLM）で翻訳します。"
                      "モデルは3層の評価で選びました。"),
         "stack": ["Python", "Qwen-VL (GGUF)", "LM Studio", "MangaOCR", "EasyOCR", "FastAPI", "sacrebleu", "Docker"],
         "code": f"{GITHUB}/runescan",
@@ -762,7 +723,7 @@ PROJECTS = [
              L("A parser per format, and overlapping word windows so a sentence cut at a boundary still appears whole in "
                "one chunk. Image-only pages go to a vision model.",
                "形式ごとのパーサーと、重なりのある単語ウィンドウで分割し、境界で切れた文も必ずどこかのチャンクに丸ごと入るように"
-               "します。画像だけのページは画像言語モデルに渡します。")),
+               "します。画像だけのページは視覚言語モデルに渡します。")),
             (L("Schema and retries", "スキーマと再試行"),
              L("The model must reply with JSON in a fixed schema. Replies are cleaned and retried, up to three calls per "
                "chunk, and empty replies are reported as failures rather than turned into placeholder cards.",
@@ -908,13 +869,15 @@ PROJECTS = [
 # The desk home page: the words around each interactive piece. Numbers come from the project data above.
 
 DESK = {
-    "sub": L("AI/ML engineer. B.Tech Computer Science, graduating 2027. Looking for AI/ML and software roles in "
-             "India, in Japan, or remote.",
-             "AI/MLエンジニア。2027年にB.Tech（コンピューターサイエンス）を卒業予定。インド・日本・リモートでAI/MLや"
-             "ソフトウェア開発の仕事を探しています。"),
+    "lede": L("I build AI that reads documents, then I check that it really works.",
+              "書類を読むAIを作り、それが本当に機能するかを確かめています。"),
+    "sub": L("I'm a final-year computer science student, graduating in 2027. I also make games and study Japanese. "
+             "I'm looking for AI/ML and software roles in India, Japan or remote.",
+             "コンピューターサイエンス専攻の最終学年で、2027年に卒業予定です。ゲーム制作と日本語の勉強もしています。"
+             "インド・日本・リモートで、AI/MLやソフトウェア開発の仕事を探しています。"),
     "lamp": L("Dark mode", "ダークモード"),
     "cta_work": L("See my projects", "プロジェクトを見る"),
-    "cta_cv": L("Download CV", "履歴書（PDF）"),
+    "cta_cv": L("Download CV", "英文CV（PDF）"),
     "try": L("Try the demo", "デモを試す"),
     "how": L("How it works", "仕組みを見る"),
     "open": L("Open the demo", "デモを開く"),
@@ -926,12 +889,17 @@ DESK = {
     "play": L("Play", "再生"),
     "pause": L("Pause", "一時停止"),
     "docflow": {
-        "say": L("A 0.5B model I fine-tuned reads the total correctly on <b>85 of 100</b> phone photos. A model six "
-                 "times its size gets 67.",
-                 "ファインチューニングした0.5Bモデルは、スマホ写真100枚のうち<b>85枚</b>で合計金額を正しく読みます。6倍の"
+        "big": L("Typing receipts into a computer is slow, and mistakes slip in. DocFlow reads the photo, checks that "
+                 "the sums add up, and asks a person only when something looks wrong.",
+                 "レシートを手で入力するのは時間がかかり、ミスも起きます。DocFlowは写真を読み取って計算が合うかを確かめ、"
+                 "おかしな点があるときだけ人に確認を頼みます。"),
+        "say": L("The small model I fine-tuned gets the total right on <b>85 of 100</b> photos. One six times its size "
+                 "gets 67.",
+                 "自分でファインチューニングした小さなモデルは、100枚中<b>85枚</b>で合計金額を正しく読みます。6倍の"
                  "大きさのモデルは67枚です。"),
         "clip": L("The review screen, recorded.", "レビュー画面の録画。"),
-        "receipt_head": (L("CORD-v2 TEST RECEIPT", "CORD-v2 テスト用レシート"), L("as the OCR read it", "OCRの読み取り結果")),
+        "receipt_head": (L("A REAL TEST RECEIPT", "本物のテスト用レシート"),
+                         L("as the computer first read it", "コンピューターが最初に読んだまま")),
         # Lines of cord-014 as RapidOCR read them, misreadings included ("Hushroom", "Chanonile").
         "items": [("1 Red Velvet Cheese Slc", "38,000"), ("1 Chicken Baked Rice", "55,000"), ("1 Fish n Chips", "65,000"),
                   ("1 Hushroom Soup", "35,000"), ("1 Chanonile", "25,000"), ("1 Iced Tea", "20,000")],
@@ -942,20 +910,21 @@ DESK = {
         "record": L("Record", "抽出結果"),
         "names": {"subtotal": L("subtotal", "小計"), "service": L("service", "サービス料"), "tax": L("tax", "税"),
                   "total": L("total", "合計")},
-        "sum": L("238,000 + 17,850 + 25,585 = 281,435. The total adds up.", "238,000 + 17,850 + 25,585 = 281,435。合計は合っています。"),
+        "sum": L("238,000 + 17,850 + 25,585 = 281,435", "238,000 + 17,850 + 25,585 = 281,435"),
         "hanko": L("Checked", "検査済"),
-        "odd": L("Cash minus change is 100,000 short of the total, so it went to a person. The printed coupon "
-                 "explains the gap, and I approved it.",
-                 "ただし、現金からお釣りを引くと合計に100,000足りないため、人の確認に回りました。印字されたクーポンで"
-                 "説明がつくので、承認しました。"),
+        "odd": L("Cash and change don't match the total, so DocFlow sent this one to a person. The 100,000 coupon "
+                 "explains the gap, so a reviewer can approve it.",
+                 "現金とお釣りが合計と合わないため、DocFlowはこのレシートを人の確認に回しました。100,000のクーポンで"
+                 "差の説明がつくので、確認する人が承認できます。"),
         "again": L("Scan it again", "もう一度読み取る"),
     },
     "sba": {
-        "big": L("Will a small-business loan fail within three years? You're the lender. Slide to turn away the "
-                 "riskiest ones.",
-                 "中小企業向けの融資は、3年以内に貸し倒れになるのか。あなたが貸し手です。スライダーで、リスクの高い融資から"
-                 "断ってみてください。"),
-        "demo": L("Score a loan", "融資を採点する"),
+        "big": L("Which small businesses will fail to repay their loan? My model ranks them using only what a bank "
+                 "knows on day one.",
+                 "どの中小企業が融資を返せなくなるのか。私のモデルは、銀行が融資の初日に分かる情報だけで順位をつけます。"),
+        "say": L("You're the bank. Slide to turn away the riskiest loans and see how many failures you avoid.",
+                 "あなたが銀行です。スライダーでリスクの高い融資から断り、貸し倒れをどれだけ避けられるか見てみてください。"),
+        "demo": L("Score a loan", "融資のリスクを判定する"),
         "clip": L("The live demo, recorded.", "公開中のデモの録画。"),
         "aria": L("1,000 dots in ten columns, safest to riskiest. Failed loans per hundred: {list}.",
                   "安全な順に10列、1,000個の点。100件あたりの貸し倒れ：{list}。"),
@@ -973,21 +942,27 @@ DESK = {
                  "丸めて表しています。赤い点が貸し倒れです。"),
     },
     "jlpt": {
-        "big": L("The study app I built for the exam I was taking. It teaches kana to N3 and works offline.",
-                 "自分が受ける試験のために作った学習アプリです。かなからN3までを扱い、オフラインで動きます。"),
-        "say": L("3,454 words, 612 kanji. I sat N3 in December 2026; the result is pending.",
-                 "単語3,454語、漢字612字。2026年12月にN3を受験し、結果待ちです。"),
+        "big": L("The study app I built for the Japanese exam I was taking. Words, kanji, listening and mock tests in "
+                 "one place, even without internet.",
+                 "自分が受ける日本語の試験のために作った学習アプリです。単語、漢字、聴解、模擬試験をひとつにまとめ、"
+                 "ネットがなくても使えます。"),
+        "say": L("3,454 words and 612 kanji. I sat JLPT N3 in December 2026 and I'm waiting for the result.",
+                 "単語3,454語と漢字612字。2026年12月にJLPT N3を受験し、今は結果を待っています。"),
         "demo": L("Open the app", "アプリを開く"),
         "clip": L("The app, recorded.", "アプリの録画。"),
         "aria": L("Stroke order of a kanji", "漢字の筆順"),
         "draw": L("Draw it", "書き順を見る"),
         "next": L("Next kanji", "次の漢字"),
         "wipe": L("Erase mine", "自分の線を消す"),
-        "pen": L("Trace over it with a finger or the mouse.", "指かマウスでなぞれます。"),
+        "pen": L("Trace the strokes with your mouse or finger.", "マウスか指で、筆順どおりになぞってみてください。"),
     },
     "runescan": {
-        "say": L("Its default model passes every check on <b>93.5%</b> of 31 test passages. A 3B model got 71%.",
-                 "標準モデルは、テスト用の31の文章の<b>93.5%</b>ですべてのチェックを通過します。3Bモデルは71%でした。"),
+        "big": L("Read Japanese, Korean and Chinese comics in English. It runs on an ordinary gaming laptop, so nothing "
+                 "you read leaves your computer.",
+                 "日本語・韓国語・中国語の漫画を英語で読めます。普通のゲーミングノートPCで動くので、読んでいる内容がPCの外に"
+                 "出ることはありません。"),
+        "say": L("The model I picked passed <b>93.5%</b> of the translation tests. A bigger one got 71%.",
+                 "選んだモデルは翻訳テストの<b>93.5%</b>に合格しました。より大きいモデルは71%でした。"),
         "lens": L("Show the English translation", "英訳を表示"),
         "jp": "このレシート、<br>合計が合わない！",
         "en": L("This receipt<br>doesn't add up!", "This receipt<br>doesn't add up!"),
@@ -996,20 +971,22 @@ DESK = {
                  "ありません。"),
     },
     "rti": {
-        "say": L("Sends Bengali applications to the right one of 20 government authorities, after training only on "
-                 "English. Each envelope is one of the 60 Bengali test applications.",
-                 "英語だけで学習したうえで、ベンガル語の申請を20の政府機関のうち正しい機関へ振り分けます。封筒1つが、"
-                 "ベンガル語のテスト用申請60件のうちの1件です。"),
-        "a": L("Word-matching baseline: <b>3 of 60</b> correct.", "単語一致のベースライン：60件中<b>3件</b>正解。"),
-        "b": L("My router: <b>43 of 60</b> correct.", "自作のルーター：60件中<b>43件</b>正解。"),
-        "to_b": L("Switch to my router", "自作のルーターに切り替える"),
-        "to_a": L("Back to the baseline", "ベースラインに戻す"),
+        "say": L("In India, anyone can ask the government for information, but the request has to reach the right "
+                 "department. This reads a request written in Bengali and picks one of 20. Each envelope below is one "
+                 "of the 60 test requests.",
+                 "インドでは誰でも政府に情報の開示を請求できますが、請求は正しい政府機関に届かなければなりません。これは"
+                 "ベンガル語で書かれた請求を読み、20の機関から1つを選びます。下の封筒1つが、テスト用の請求60件のうちの1件です。"),
+        "a": L("Simple word matching: <b>3 of 60</b> correct.", "単純な単語の一致：60件中<b>3件</b>正解。"),
+        "b": L("My router: <b>43 of 60</b> correct.", "自作の振り分けモデル：60件中<b>43件</b>正解。"),
+        "to_b": L("Switch to my router", "自作の振り分けモデルに切り替える"),
+        "to_a": L("Back to word matching", "単語の一致に戻す"),
         "counts": (3, 43, 60),
     },
     "memoforge": {
-        "say": L("Turns lecture notes into flashcards on your own computer, and answers questions with the passages it "
-                 "used.",
-                 "講義ノートを自分のPC上で単語カードにし、質問には使った箇所を示して答えます。"),
+        "say": L("Drop in your lecture notes and get flashcards back. It runs on your own computer, and its answers show "
+                 "which part of the notes they came from.",
+                 "講義ノートを入れると、単語カードができあがります。自分のPCで動き、答えにはノートのどの部分から取ったかが"
+                 "示されます。"),
         "q": L("Why keep a test set locked away until the end?", "テストデータを最後まで封印しておくのはなぜ？"),
         "a": L("Every peek lets you tune to it. After enough peeks, the score is about you, not the model.",
                "見るたびに、それに合わせて調整してしまうから。何度も見れば、スコアはモデルではなく自分の調整の結果になる。"),
@@ -1018,12 +995,72 @@ DESK = {
         "by": L("A card written for this page, in MemoForge's format.", "このページ用に書いたカードです（MemoForgeの形式）。"),
     },
     "nums": [
-        ("docflow", L("of receipt totals read right from phone photos by a fine-tuned 0.5B model",
-                      "スマホ写真のレシート合計を、ファインチューニングした0.5Bモデルが正しく読んだ割合")),
-        ("sba", L("of failed loans fall in the tenth the model rates riskiest", "モデルが最もリスクが高いとした10%に入った貸し倒れの割合")),
-        ("runescan", L("of test passages pass every translation check", "すべての翻訳チェックを通過したテスト文の割合")),
-        ("rti", L("of Bengali applications routed right after training on English", "英語だけで学習し、ベンガル語の申請を正しく振り分けた割合")),
+        ("docflow", L("of receipt totals read correctly from phone photos, by a small AI model I fine-tuned",
+                      "スマホで撮ったレシートの合計金額を、自分でファインチューニングした小さなAIモデルが正しく読み取った割合")),
+        ("sba", L("of failed loans were in the 10% my model called riskiest",
+                  "モデルが「最もリスクが高い」とした10%の融資に入っていた貸し倒れの割合")),
+        ("runescan", L("of test translations passed every check, on an ordinary gaming laptop",
+                       "普通のゲーミングノートPCで、すべてのチェックに合格したテスト翻訳の割合")),
+        ("rti", L("of Bengali requests sent to the right government department, by a model trained only on English",
+                  "英語だけで学習したモデルが、ベンガル語の請求を正しい政府機関に振り分けた割合")),
     ],
+    # The RPG (F:/UnityProjects/OvergearedChronicles): 124,825 lines of C# in Scripts and 790 in Editor, Dec 2026.
+    # The map on the page is a sample written for it (desk.js), not the game.
+    "game": {
+        "title": L("Game development", "ゲーム開発"),
+        "big": L("I'm building Overgeared, an original top-down RPG in Unity. The world is built by code, characters "
+                 "find their own way around it, and automated tests walk through the game looking for bugs.",
+                 "Unityで、オリジナルの見下ろし型RPG「Overgeared」を作っています。ワールドはコードで組み立てられ、"
+                 "キャラクターは自分で道を探して動き、自動テストがゲームを巡ってバグを探します。"),
+        "say": L("About <b>120,000 lines</b> of C#, for Windows and Android. The pixel-art world is made for the game, "
+                 "and its sound effects are generated in code.",
+                 "C#で約<b>12万行</b>。WindowsとAndroidで動きます。ワールドのドット絵はこのゲームのために作ったもので、"
+                 "効果音もコードで生成しています。"),
+        "tech": [("unity", L("Unity", "Unity")), ("csharp", L("C#", "C#")), ("worlds", L("Random worlds", "自動生成マップ"))],
+        "here": L("Play it here", "ここで遊べます"),
+        "aria": L("A small game map. Click a spot, or use the arrow keys, to walk there and collect the coins.",
+                  "小さなゲームのマップです。行きたい場所をクリックするか矢印キーで歩き、コインを集めます。"),
+        "start": L("Click anywhere and the character works out how to get there.",
+                   "どこかをクリックすると、キャラクターが自分で道を見つけて向かいます。"),
+        "go": L("Click anywhere and the character works out how to get there. {c} of 5 coins.",
+                "どこかをクリックすると、キャラクターが自分で道を見つけて向かいます。コイン{c}/5枚。"),
+        "win": L("All 5 coins. Nicely done.", "5枚すべて集めました。お見事です。"),
+        "no": L("No way to reach that spot. Try another.", "そこへ行く道はありません。別の場所を試してください。"),
+        "new": L("Make a new world", "新しいワールドを作る"),
+        "cap": L("A small sample made for this page, using two ideas from the RPG: random maps and A* pathfinding.",
+                 "このページ用に作った小さなサンプルです。RPGの2つの仕組み、ランダムなマップ生成とA*経路探索を使っています。"),
+    },
+    # Each trait is backed by something on the page: the RTI v1 leak (its README), the test total, the stacks.
+    "with": {
+        "title": L("What I'm like to work with", "私の働き方"),
+        "traits": [
+            (L("I'll tell you when I got it wrong", "間違えたときは、そう伝えます"),
+             L("My first RTI router scored 100%. That looked too good, so I dug in: the test requests named the "
+               "department they were meant for. I rebuilt the test and published the real score, 71.7%. I've caught "
+               "the same kind of leak in loan data and in a receipt split.",
+               "最初に作ったRTIの振り分けモデルは100%を出しました。良すぎると思って調べると、テスト用の請求に宛先の機関名が"
+               "書かれていました。テストを作り直し、本当のスコア71.7%を公開しました。同じ種類のリーク（答えの混入）は、"
+               "融資データとレシートのデータ分割でも見つけています。")),
+            (L("I don't stop at \"it runs\"", "「動いた」で終わりにしません"),
+             L("My six main projects have {tests} automated tests between them, and they run on every change. If "
+               "something breaks, I want to be the first to know, not the person using it.",
+               "主な6つのプロジェクトには合計{tests}件の自動テストがあり、変更のたびに実行されます。何かが壊れたら、"
+               "使う人より先に自分が気づきたいからです。")),
+            (L("I learn what the job needs", "必要なことは学びます"),
+             L("Python for the models, TypeScript for the study app, C# for the game, and Japanese, because I'd like "
+               "to work in Japan one day.",
+               "モデルにはPython、学習アプリにはTypeScript、ゲームにはC#を使いました。日本語も勉強しています。いつか日本で"
+               "働きたいからです。")),
+            (L("I make things clear", "分かりやすく伝えます"),
+             L("Each of my six main projects has a page with a plain explanation, the code, and a list of what it "
+               "can't do yet. You shouldn't need me in the room to understand my work.",
+               "主な6つのプロジェクトには、それぞれ分かりやすい説明、コード、まだできないことの一覧をまとめたページが"
+               "あります。私がその場にいなくても、仕事の中身が分かるようにしています。")),
+        ],
+        "note": L("Away from the keyboard, I volunteered with a registered NGO, handing out food and clothes and helping "
+                  "with welfare surveys.",
+                  "パソコンを離れたところでは、登録NGOのボランティアとして食料や衣類の配布、福祉調査の手伝いをしました。"),
+    },
     "credits": L("Kanji strokes: KanjiVG, CC BY-SA 3.0. Receipt photos and text: CORD-v2, CC BY 4.0. Logos: Simple "
                  "Icons, CC0; each belongs to its owner. Fonts: Familjen Grotesk and Sometype Mono, SIL Open Font "
                  "License.",

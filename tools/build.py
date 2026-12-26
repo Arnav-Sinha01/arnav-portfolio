@@ -231,8 +231,8 @@ def topbar(lang, page):
     here = out_path(lang, page)
     other = "en" if lang == "ja" else "ja"
     home = rel(here, out_path(lang, ""))
-    links = [("work", "nav_work"), ("experience", "nav_experience"), ("skills", "nav_skills"),
-             ("credentials", "nav_credentials"), ("contact", "nav_contact")]
+    links = [("work", "nav_work"), ("game", "nav_game"), ("about", "nav_about"), ("experience", "nav_experience"),
+             ("contact", "nav_contact")]
     nav = "".join(f'<a href="{home}#{a}">{t(C.UI[k], lang)}</a>' for a, k in links)
     cvs = "".join(
         f'<a href="{rel(here, "assets/cv/" + c["file"])}" class="cv-item" download><span class="cv-icon">{icon("file")}</span>'
@@ -308,15 +308,6 @@ def more_work(lang):
     return f'<div class="more"><h3 class="more-title">{t(C.SECTIONS["more"][0], lang)}</h3><ul class="more-list">{"".join(rows)}</ul></div>'
 
 
-
-
-def about(lang):
-    paras = "".join(f"<p>{t(x, lang)}</p>" for x in C.ABOUT)
-    return f"""<section class="sec wrap" id="about" aria-labelledby="about-title">
-  {section_head("about", lang, "02")}
-  <div class="prose about">{paras}</div>
-</section>
-"""
 
 
 def experience(lang, page):
@@ -400,6 +391,7 @@ def contact(lang):
     <button class="btn btn-sm" type="button" data-copy="{C.EMAIL}" data-done="{attr(done)}">{copy}</button>
   </div>
   <ul class="contact-links">
+    <li><a class="btn key" href="mailto:{C.EMAIL}">{icon("mail")}{t(C.DESK["email"], lang)}</a></li>
     <li>{ext(C.LINKEDIN, icon("linkedin") + "LinkedIn", "btn")}</li>
     <li>{ext(C.GITHUB, icon("github") + "GitHub", "btn")}</li>
     <li><a class="btn" href="tel:{C.PHONE.replace(' ', '')}">{icon("phone")}{C.PHONE}</a></li>
