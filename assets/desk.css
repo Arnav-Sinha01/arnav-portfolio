@@ -82,7 +82,7 @@ button,.key{box-shadow:none;border-radius:4px}button:hover,.key:hover{transform:
 @media(max-width:860px){.nums li:nth-child(even){transform:none}}
 @media(max-width:860px){.nums{gap:0}.nums li,.nums li.y,.nums li.p{padding:20px 16px}}
 .pair{padding-bottom:40px}.sheet{margin-top:40px}.pair .job2{display:flex;flex-direction:column}.pair .go{margin-top:auto;padding-top:22px}
-@media(max-width:860px){#dots{height:auto;aspect-ratio:4/3}.loans{padding:18px}}
+@media(max-width:860px){#dots{height:auto;aspect-ratio:5/2}.loans{padding:18px}}
 
 /* shared parts that come from build.py */
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}svg.fill{fill:currentColor;stroke:none}
@@ -176,3 +176,4 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .world{padding:28px}#world{display:block;width:100%;aspect-ratio:20/13;cursor:pointer;image-rendering:pixelated}#score{font-weight:700;margin-top:14px;min-height:1.5em}.world .tools{margin-top:12px}.world figcaption{font-size:15px;color:var(--soft);margin-top:14px}
 .with{padding:70px 0 40px}.traits{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;margin-top:36px}.traits>div{border-top:2px solid var(--y);padding-top:18px}.traits h3{font-size:26px;letter-spacing:-.03em;line-height:1.15;margin-bottom:8px}.traits p{max-width:48ch}
 @media(max-width:860px){.traits{grid-template-columns:1fr;gap:28px}.world{padding:18px}}
+.with-note{margin-top:36px;max-width:64ch}
