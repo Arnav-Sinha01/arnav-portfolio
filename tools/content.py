@@ -79,10 +79,11 @@ HERO = {
     "sub": L(
         "Final-year Computer Science student at Lovely Professional University. Each project below runs its tests in CI "
         "and says what it can't do yet, and the machine-learning ones say how the model was chosen and what it was "
-        "tested on. Looking for AI/ML and software roles in India, in Japan, or remote.",
+        "tested on. Open to full-time and freelance AI/ML and software work, remote or in Japan, and happy to talk "
+        "with teams anywhere.",
         "ラヴリー・プロフェッショナル大学（インド）コンピューターサイエンス学科の最終学年です。下のプロジェクトはどれもCIでテストを"
-        "実行し、まだできないことも書いています。機械学習のものは、モデルの選び方と評価に使ったデータも明記しています。インド・日本・"
-        "リモートでAI/MLやソフトウェア開発の仕事を探しています。",
+        "実行し、まだできないことも書いています。機械学習のものは、モデルの選び方と評価に使ったデータも明記しています。正社員・"
+        "フリーランスのどちらでも、リモートまたは日本でのお仕事を希望しています。どの国のチームからのご連絡も歓迎します。",
     ),
     "facts": [
         (L("Based in", "所在地"), L("Ghaziabad, India", "インド・ガーズィヤーバード")),
@@ -144,8 +145,8 @@ SECTIONS = {
     "credentials": (L("Certifications and achievements", "資格・実績"), None),
     "education": (L("Education", "学歴"), None),
     "contact": (L("Let's talk", "お気軽にご連絡ください"),
-                L("Have a role, a question, or a pile of receipts? Email is the quickest way to reach me.",
-                  "募集中のポジションでも、ご質問でも、山積みのレシートでも。メールが一番早く届きます。")),
+                L("Have a role, a project, or a pile of receipts? Email is the quickest way to reach me.",
+                  "募集中のポジションでも、お仕事のご依頼でも、山積みのレシートでも。メールが一番早く届きます。")),
 }
 
 EXPERIENCE = [
@@ -872,9 +873,10 @@ DESK = {
     "lede": L("I build AI that reads documents, then I check that it really works.",
               "書類を読むAIを作り、それが本当に機能するかを確かめています。"),
     "sub": L("I'm a final-year computer science student, graduating in 2027. I also make games and study Japanese. "
-             "I'm looking for AI/ML and software roles in India, Japan or remote.",
+             "I'm open to full-time and freelance work, remote or in Japan, and happy to talk with teams anywhere.",
              "コンピューターサイエンス専攻の最終学年で、2027年に卒業予定です。ゲーム制作と日本語の勉強もしています。"
-             "インド・日本・リモートで、AI/MLやソフトウェア開発の仕事を探しています。"),
+             "正社員・フリーランスのどちらでも、リモートまたは日本でのお仕事を希望しています。どの国のチームからのご連絡も"
+             "歓迎します。"),
     "lamp": L("Dark mode", "ダークモード"),
     "cta_work": L("See my projects", "プロジェクトを見る"),
     "cta_cv": L("Download CV", "英文CV（PDF）"),

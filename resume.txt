@@ -2,7 +2,7 @@ Arnav Sinha
 AI/ML engineer · B.Tech CSE, graduating 2027
 
 I build document AI and local LLM systems, and the tests that show whether they work.
-Final-year Computer Science student at Lovely Professional University. Each project below runs its tests in CI and says what it can't do yet, and the machine-learning ones say how the model was chosen and what it was tested on. Looking for AI/ML and software roles in India, in Japan, or remote.
+Final-year Computer Science student at Lovely Professional University. Each project below runs its tests in CI and says what it can't do yet, and the machine-learning ones say how the model was chosen and what it was tested on. Open to full-time and freelance AI/ML and software work, remote or in Japan, and happy to talk with teams anywhere.
 
 Email: sinhaarnav716@gmail.com
 Portfolio: https://arnav-sinha01.github.io/arnav-portfolio/

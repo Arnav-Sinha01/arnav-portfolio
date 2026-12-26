@@ -271,11 +271,10 @@ def footer(lang, page):
 """
 
 
-def section_head(key, lang, num=None):
+def section_head(key, lang):
     title, lede = C.SECTIONS[key]
-    n = f'<span class="sec-num">{num}</span>' if num else ""
     lede_html = f'<p class="sec-lede">{t(lede, lang)}</p>' if lede else ""
-    return f'<div class="sec-head">{n}<h2 id="{key}-title">{t(title, lang)}</h2>{lede_html}</div>'
+    return f'<div class="sec-head"><h2 id="{key}-title">{t(title, lang)}</h2>{lede_html}</div>'
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -317,7 +316,7 @@ def experience(lang, page):
         items.append(f'<li class="xp"><div class="xp-when">{t(e["when"], lang)}</div><div class="xp-body">'
                      f'<h3>{e["org"]}</h3><p class="xp-role">{t(e["role"], lang)}</p><ul>{pts}</ul></div></li>')
     return f"""<section class="sec wrap" id="experience" aria-labelledby="experience-title">
-  {section_head("experience", lang, "03")}
+  {section_head("experience", lang)}
   <ol class="xps">{''.join(items)}</ol>
 </section>
 """
@@ -336,7 +335,7 @@ def skills(lang, page):
         rows.append(f'<tr><th scope="row">{t(name, lang)}</th>{cells}</tr>')
     corner = "スキル" if lang == "ja" else "Skill"
     return f"""<section class="sec wrap" id="skills" aria-labelledby="skills-title">
-  {section_head("skills", lang, "04")}
+  {section_head("skills", lang)}
   <div class="table-scroll matrix-wrap"><table class="matrix"><thead><tr><th scope="col">{corner}</th>{head_cells}</tr></thead><tbody>{''.join(rows)}</tbody></table></div>
   <p class="also">{t(C.SKILLS_ALSO, lang)}</p>
 </section>
@@ -361,7 +360,7 @@ def credentials(lang, page):
          + f'<b>{a["value"]}</b><span>{t(a["label"], lang)}</span>' + (icon("out") + "</a>" if a.get("href") else "</div>") + "</li>")
         for a in C.ACHIEVEMENTS)
     return f"""<section class="sec wrap" id="credentials" aria-labelledby="credentials-title">
-  {section_head("credentials", lang, "05")}
+  {section_head("credentials", lang)}
   <ul class="achs">{ach}</ul>
   <ul class="certs">{''.join(certs)}</ul>
   <ul class="certs-more">{more}</ul>
@@ -376,7 +375,7 @@ def education(lang):
         rows.append(f'<li><div class="xp-when">{t(e["when"], lang)}</div><div><h3>{t(e["school"], lang)}</h3>'
                     f'<p class="xp-role">{t(e["what"], lang)}</p>{note}</div></li>')
     return f"""<section class="sec wrap" id="education" aria-labelledby="education-title">
-  {section_head("education", lang, "06")}
+  {section_head("education", lang)}
   <ol class="xps edu">{''.join(rows)}</ol>
 </section>
 """
@@ -385,7 +384,7 @@ def education(lang):
 def contact(lang):
     copy, done = t(C.UI["copy"], lang), t(C.UI["copied"], lang)
     return f"""<section class="sec wrap contact" id="contact" aria-labelledby="contact-title">
-  {section_head("contact", lang, "07")}
+  {section_head("contact", lang)}
   <div class="contact-main">
     <a class="big-mail" href="mailto:{C.EMAIL}">{C.EMAIL}</a>
     <button class="btn btn-sm" type="button" data-copy="{C.EMAIL}" data-done="{attr(done)}">{copy}</button>
