@@ -26,8 +26,11 @@ leave a dead link behind.
 sizes for the `<img>` tags. With `--shots` it also screenshots the live SBA demo and renders the social cards from
 [`tools/og.html`](tools/og.html). The source images aren't in the repo; only the WebP files are.
 
-The pages work without JavaScript. The script adds the theme switch, the phone menu, copying the email address and
-the interactive pieces on the home page. Motion is skipped when the system asks for reduced motion.
+The home page has one piece to try for each main project: a receipt being checked, the loan risk dots, kanji stroke
+order and the router's results. [`tools/desk.py`](tools/desk.py) writes it, with the numbers taken from
+`content.py`. The look and the motion are in `assets/desk.css` and `assets/desk.js`; `assets/site.js` adds the phone
+menu, the CV menu and copying the email address. Everything on the pages is readable without JavaScript, and motion is
+skipped when the system asks for reduced motion.
 
 ## Projects on the site
 
@@ -45,4 +48,5 @@ the interactive pieces on the home page. Motion is skipped when the system asks 
 
 Kanji stroke data is from [KanjiVG](https://kanjivg.tagaini.net/) (CC BY-SA 3.0). The receipt on the home page is a
 test receipt from [CORD-v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) (CC BY 4.0). The fonts are under
-the SIL Open Font License; their licence files are in `assets/fonts/`.
+the SIL Open Font License; their licence files are in `assets/fonts/`. The technology logos in `tools/logos/` are from
+[Simple Icons](https://simpleicons.org/) (CC0); each logo belongs to its owner.
